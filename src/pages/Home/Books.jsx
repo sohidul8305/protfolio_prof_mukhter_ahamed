@@ -75,7 +75,7 @@ function BookCard({ book, index }) {
         delay: index * 0.15,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="flex flex-col items-center group"
+      className="flex flex-col items-center group border"
     >
       <div className="w-full rounded-xl border border-white/15 bg-white/10 p-4 shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:border-white/28 hover:bg-white/[0.05] transition-all duration-500">
         <div

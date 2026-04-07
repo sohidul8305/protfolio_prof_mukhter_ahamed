@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 
-import hero1 from "../../assets/hero11.jpeg";
+import hero1 from "../../assets/h1.jpeg";
 import hero2 from "../../assets/hero22.jpeg";
-import hero3 from "../../assets/hero33.jpeg";
+import hero3 from "../../assets/h3.jpeg";
 
 const images = [hero1, hero2, hero3];
 const INTERVAL = 5000;

@@ -2,14 +2,14 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
-import logo from "../assets/logo1.png";
+import logo from "../assets/logoef.png";
 
 const navLinks = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Video", to: "/video" },
+  { label: "Videos", to: "/videos" },
   { label: "Gallery", to: "/gallery" },
-  { label: "Blog", to: "/blog" },
+  { label: "Blogs", to: "/blogs" },
   { label: "Events", to: "/events" },
   { label: "Books", to: "/books" },
   { label: "Contact", to: "/contact" },
@@ -120,14 +120,14 @@ export default function Navbar() {
           variants={logoVariants}
           initial="hidden"
           animate="visible"
-          className="flex justify-center items-center py-2 hidden md:block border-b border-white/10 w-full bg-black backdrop-blur-sm"
+          className="flex justify-center items-center py-1 hidden md:block border-b border-white/10 w-full bg-black backdrop-blur-sm"
         >
           <NavLink to="/" className="flex  justify-center w-full">
             <img
               ref={logoRef}
               src={logo}
               alt="Logo"
-              className="object-contain w-20 h-20 mx-auto"
+              className="object-contain w-22 h-22 mx-auto"
             />
           </NavLink>
         </motion.div>

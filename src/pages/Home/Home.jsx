@@ -4,13 +4,14 @@ import About from "./About";
 import Contact from "./Contact";
 import Books from "./Books";
 import Papers from "./papers";
+import Links from "./Links";
 
 const Home = () => {
   return (
     <div>
       <Hero />
-      <About />
 
+      <Links />
       <Books />
       <Contact />
     </div>
