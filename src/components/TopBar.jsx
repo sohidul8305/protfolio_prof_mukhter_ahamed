@@ -65,6 +65,8 @@ export default function TopBar() {
     const wrapperWidth = wrapper.offsetWidth;
     const textWidth = ticker.scrollWidth;
 
+    if (!wrapperWidth || !textWidth) return; // safety check
+
     // Hide before paint
     gsap.set(wrapper, { visibility: "hidden" });
 
@@ -74,22 +76,18 @@ export default function TopBar() {
     // Show after setup
     gsap.set(wrapper, { visibility: "visible" });
 
-    // Ticker animation loop
-    const runTicker = () => {
-      gsap.to(ticker, {
-        x: -textWidth,
-        duration: (wrapperWidth + textWidth) / 35,
-        ease: "none",
-        onComplete: () => {
-          gsap.set(ticker, { x: wrapperWidth });
-          runTicker();
-        },
-      });
-    };
+    // Ticker animation loop using repeat
+    gsap.to(ticker, {
+      x: -textWidth,
+      duration: (wrapperWidth + textWidth) / 35,
+      ease: "none",
+      repeat: -1,
+      modifiers: {
+        x: (x) => `${parseFloat(x) % (wrapperWidth + textWidth)}px`,
+      },
+    });
 
-    runTicker();
-
-    // 🔥 Social Icons Entrance Animation
+    // Social Icons Entrance Animation
     gsap.fromTo(
       iconsRef.current,
       { y: -20, opacity: 0 },
@@ -107,7 +105,7 @@ export default function TopBar() {
     };
   }, []);
 
-  // 🔥 Hover animations
+  // Hover animations
   const handleEnter = (el) => {
     gsap.to(el, {
       y: -3,
