@@ -7,9 +7,17 @@ import Contact from "../pages/Home/Contact";
 import Videos from "../pages/Videos/videos";
 import Gallery from "../pages/Gallery/gallery";
 import Blogs from "../pages/Blogs/Blogs";
-import Events from "../pages/events/events";
+
 import Books from "../pages/Home/Books";
 import Contacts from "../pages/Contacts/contacts";
+
+import AdminLogin from "../admin/AdminLogin";
+import AdminDashboard from "../admin/AdminDashboard";
+import AdminVideos from "../admin/AdminVideos";
+import AdminGallery from "../admin/AdminGallery";
+import AdminBlogs from "../admin/AdminBlogs";
+import AdminEvents from "../admin/AdminEvents";
+import Events from "../pages/events/Events";
 
 const router = createBrowserRouter([
   {
@@ -50,6 +58,34 @@ const router = createBrowserRouter([
         element: <Contacts />,
       },
     ],
+  },
+  {
+    path: "admin",
+    element: <AdminLogin />,
+  },
+  {
+    path: "admin/dashboard",
+    element: <AdminDashboard />,
+  },
+  {
+    path: "admin/videos",
+    element: <AdminVideos />,
+  },
+  {
+    path: "admin/Gallery",
+    element: <AdminGallery />,
+  },
+  {
+    path: "admin/blog",
+    element: <AdminBlogs />,
+  },
+  {
+    path: "admin/blogs",
+    element: <AdminBlogs />,
+  },
+  {
+    path: "admin/events",
+    element: <AdminEvents />,
   },
 ]);
 
