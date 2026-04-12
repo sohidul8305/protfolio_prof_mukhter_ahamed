@@ -7,85 +7,48 @@ import Contact from "../pages/Home/Contact";
 import Videos from "../pages/Videos/videos";
 import Gallery from "../pages/Gallery/gallery";
 import Blogs from "../pages/Blogs/Blogs";
-
 import Books from "../pages/Home/Books";
 import Contacts from "../pages/Contacts/contacts";
+import Events from "../pages/events/Events";
 
 import AdminLogin from "../admin/AdminLogin";
+import AdminLayout from "../layout/AdminLayout";
 import AdminDashboard from "../admin/AdminDashboard";
 import AdminVideos from "../admin/AdminVideos";
 import AdminGallery from "../admin/AdminGallery";
 import AdminBlogs from "../admin/AdminBlogs";
 import AdminEvents from "../admin/AdminEvents";
-import Events from "../pages/events/Events";
 
 const router = createBrowserRouter([
   {
-    path: "/", // Root path
-    element: <MainLayout />, // Your RootLayout
+    path: "/",
+    element: <MainLayout />,
     children: [
-      // These are nested routes rendered inside <Outlet />
-      {
-        path: "/", // Default page
-        element: <Home />,
-      },
-      {
-        path: "about",
-        element: <About />,
-      },
-      {
-        path: "videos",
-        element: <Videos />,
-      },
-      {
-        path: "gallery",
-        element: <Gallery />,
-      },
-      {
-        path: "Blogs",
-        element: <Blogs />,
-      },
-      {
-        path: "events",
-        element: <Events />,
-      },
-      {
-        path: "books",
-        element: <Books />,
-      },
-      {
-        path: "contact",
-        element: <Contacts />,
-      },
+      { index: true, element: <Home /> },
+      { path: "about", element: <About /> },
+      { path: "videos", element: <Videos /> },
+      { path: "gallery", element: <Gallery /> },
+      { path: "blogs", element: <Blogs /> },
+      { path: "events", element: <Events /> },
+      { path: "books", element: <Books /> },
+      { path: "contact", element: <Contacts /> },
     ],
   },
+
+  // Admin login — no layout
+  { path: "admin", element: <AdminLogin /> },
+
+  // Admin pages — all wrapped in AdminLayout
   {
     path: "admin",
-    element: <AdminLogin />,
-  },
-  {
-    path: "admin/dashboard",
-    element: <AdminDashboard />,
-  },
-  {
-    path: "admin/videos",
-    element: <AdminVideos />,
-  },
-  {
-    path: "admin/Gallery",
-    element: <AdminGallery />,
-  },
-  {
-    path: "admin/blog",
-    element: <AdminBlogs />,
-  },
-  {
-    path: "admin/blogs",
-    element: <AdminBlogs />,
-  },
-  {
-    path: "admin/events",
-    element: <AdminEvents />,
+    element: <AdminLayout />,
+    children: [
+      { path: "dashboard", element: <AdminDashboard /> },
+      { path: "videos", element: <AdminVideos /> },
+      { path: "gallery", element: <AdminGallery /> },
+      { path: "blogs", element: <AdminBlogs /> },
+      { path: "events", element: <AdminEvents /> },
+    ],
   },
 ]);
 
