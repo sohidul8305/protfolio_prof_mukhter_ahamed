@@ -12,25 +12,25 @@ import { FaXTwitter } from "react-icons/fa6";
 const socialLinks = [
   {
     icon: <FaFacebookF />,
-    href: "#",
+    href: "https://www.facebook.com/MdMokhterAhmad",
     label: "Facebook",
     hoverColor: "hover:bg-blue-600",
   },
   {
     icon: <FaYoutube />,
-    href: "#",
+    href: "https://www.youtube.com/@mokhterahmad",
     label: "YouTube",
     hoverColor: "hover:bg-red-600",
   },
   {
     icon: <FaXTwitter />,
-    href: "#",
+    href: "https://x.com/mokhterahmad?t=DI3e0jCCRqR1dFl15iKdtw&s=09",
     label: "X/Twitter",
     hoverColor: "hover:bg-zinc-600",
   },
   {
     icon: <FaInstagram />,
-    href: "#",
+    href: "instagram.com/mokhter.ahmad/",
     label: "Instagram",
     hoverColor: "hover:bg-pink-600",
   },
@@ -42,7 +42,7 @@ const socialLinks = [
   },
   {
     icon: <FaTelegram />,
-    href: "#",
+    href: "https://t.me/mokhterahmad",
     label: "Telegram",
     hoverColor: "hover:bg-sky-600",
   },
