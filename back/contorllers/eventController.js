@@ -8,7 +8,7 @@ const getAll = async (req, res) => {
     const events = await db
       .collection("events")
       .find()
-      .sort({ eventDate: 1 })
+      .sort({ startTime: 1 })
       .toArray();
     res.json(events);
   } catch (err) {
@@ -24,7 +24,8 @@ const create = async (req, res) => {
       description: req.body.description || "",
       imageUrl: req.body.imageUrl,
       publicId: req.body.publicId || "",
-      eventDate: new Date(req.body.eventDate),
+      startTime: new Date(req.body.startTime),
+      endTime: new Date(req.body.endTime),
       location: req.body.location || "",
       createdAt: new Date(),
     };
