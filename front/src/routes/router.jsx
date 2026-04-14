@@ -2,7 +2,7 @@
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import Home from "../pages/Home/Home";
-import About from "../pages/Home/About";
+
 import Contact from "../pages/Home/Contact";
 import Videos from "../pages/Videos/videos";
 import Gallery from "../pages/Gallery/gallery";
@@ -18,6 +18,7 @@ import AdminVideos from "../admin/AdminVideos";
 import AdminGallery from "../admin/AdminGallery";
 import AdminBlogs from "../admin/AdminBlogs";
 import AdminEvents from "../admin/AdminEvents";
+import About from "../pages/About/About";
 
 const router = createBrowserRouter([
   {

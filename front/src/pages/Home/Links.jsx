@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { gsap } from "gsap";
+import sir from "../../assets/about.png";
 
 // ─── Social Data ─────────────────────────────────────────────────────────────
 const socials = [
@@ -485,7 +486,7 @@ export default function Links() {
               className="relative z-10"
             >
               <img
-                src="/1776071475393_image.png"
+                src={sir}
                 alt="Sheikh"
                 className="w-[260px] lg:w-[320px] xl:w-[360px] object-contain object-bottom drop-shadow-2xl"
                 style={{
