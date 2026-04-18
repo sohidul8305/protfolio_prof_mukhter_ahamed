@@ -675,9 +675,7 @@ export default function HomeEvents() {
                 color: "rgba(0,212,255,0.3)",
                 letterSpacing: "0.1em",
               }}
-            >
-              ﷽
-            </span>
+            ></span>
             <div className="cyan-shimmer-ev h-px w-20 rounded-full" />
           </div>
         </div>

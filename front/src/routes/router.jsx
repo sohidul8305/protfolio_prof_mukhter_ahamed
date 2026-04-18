@@ -19,6 +19,11 @@ import AdminGallery from "../admin/AdminGallery";
 import AdminBlogs from "../admin/AdminBlogs";
 import AdminEvents from "../admin/AdminEvents";
 import About from "../pages/About/About";
+import Form from "../pages/Home/Form/form";
+import CounselingForm from "../pages/Home/Form/CounselingForm";
+import AdminMeet from "../admin/AdminMeet";
+import Counseling from "../pages/Home/Counseling/counseling";
+import AdminCounseling from "../admin/AdminCounseling";
 
 const router = createBrowserRouter([
   {
@@ -33,6 +38,8 @@ const router = createBrowserRouter([
       { path: "events", element: <Events /> },
       { path: "books", element: <Books /> },
       { path: "contact", element: <Contacts /> },
+      { path: "meet/form", element: <Form /> },
+      { path: "counselingform", element: <CounselingForm /> },
     ],
   },
 
@@ -49,6 +56,8 @@ const router = createBrowserRouter([
       { path: "gallery", element: <AdminGallery /> },
       { path: "blogs", element: <AdminBlogs /> },
       { path: "events", element: <AdminEvents /> },
+      { path: "meet", element: <AdminMeet /> },
+      { path: "counseling", element: <AdminCounseling /> },
     ],
   },
 ]);

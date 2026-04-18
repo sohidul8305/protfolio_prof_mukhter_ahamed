@@ -16,6 +16,8 @@ app.use("/api/gallery", require("./routes/galleryRoutes"));
 app.use("/api/blogs", require("./routes/blogRoutes"));
 app.use("/api/events", require("./routes/eventRoutes"));
 app.use("/api/upload", require("./routes/uploadRoutes"));
+app.use("/api/meet", require("./routes/meetRoutes"));
+app.use("/api/counseling", require("./routes/counselingRoutes"));
 
 // 404 handler for unknown api routes
 app.use("/api/*", (req, res) => {

@@ -7,15 +7,23 @@ import Papers from "./papers";
 import Links from "./Links";
 import HomeEvents from "./HomeEvents";
 import AboutHome from "./AboutHome";
+import VideosHome from "./VideosHome";
+import Quotes from "./quotes";
+import Meet from "./Meet";
+import Counseling from "./Counseling/counseling";
 
 const Home = () => {
   return (
     <div>
       <Hero />
-
+      <VideosHome />
       <Links />
+      <Quotes />
       <AboutHome />
+      <Counseling />
       <HomeEvents />
+
+      <Meet />
       <Books />
       <Contact />
     </div>

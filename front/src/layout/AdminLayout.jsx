@@ -10,6 +10,8 @@ const sections = [
   { label: "Gallery", path: "/admin/gallery", icon: "🖼" },
   { label: "Blogs", path: "/admin/blogs", icon: "📝" },
   { label: "Events", path: "/admin/events", icon: "📅" },
+  { label: "Meet", path: "/admin/meet", icon: "🤝" },
+  { label: "counseling", path: "/admin/counseling", icon: "🫂" },
 ];
 
 export default function AdminLayout() {

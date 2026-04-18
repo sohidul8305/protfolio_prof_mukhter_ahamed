@@ -5,6 +5,7 @@ import Home from "../pages/Home/Home";
 import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import CursorRadiant from "../components/CursorRadiant";
+import Form from "../pages/Home/Form/form";
 
 const MainLayout = () => {
   return (
@@ -14,6 +15,7 @@ const MainLayout = () => {
       <Navbar />
       <Outlet>
         <Home></Home>
+        <Form />
       </Outlet>
       <Footer></Footer>
     </div>
