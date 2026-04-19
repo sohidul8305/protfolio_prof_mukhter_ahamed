@@ -9,8 +9,8 @@ export const COUNSELING_PACKAGES = [
     name: "বেসিক পরামর্শ",
     duration: "৩০ মিনিট",
     durationEn: "30",
-    price: "৫০০ টাকা",
-    priceNum: 500,
+    price: "৩০০০ টাকা",
+    priceNum: 3000,
     color: "#00d4ff",
     features: ["একক সমস্যা আলোচনা", "সংক্ষিপ্ত গাইডলাইন", "অনলাইন / সরাসরি"],
     icon: (
@@ -31,8 +31,8 @@ export const COUNSELING_PACKAGES = [
     name: "স্ট্যান্ডার্ড পরামর্শ",
     duration: "১ ঘণ্টা",
     durationEn: "60",
-    price: "১০০০ টাকা",
-    priceNum: 1000,
+    price: "৫০০০ টাকা",
+    priceNum: 5000,
     color: "#7eeeff",
     featured: true,
     features: [
@@ -59,8 +59,8 @@ export const COUNSELING_PACKAGES = [
     name: "প্রিমিয়াম পরামর্শ",
     duration: "২ ঘণ্টা",
     durationEn: "120",
-    price: "২০০০ টাকা",
-    priceNum: 2000,
+    price: "৯০০০ টাকা",
+    priceNum: 9000,
     color: "#00b4d8",
     features: [
       "গভীর সমস্যা পর্যালোচনা",

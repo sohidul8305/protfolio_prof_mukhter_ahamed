@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { gsap } from "gsap";
-import sir from "../../assets/about.png";
+import sir from "../../assets/Sir-Glow.png";
 
 // ─── Social Data ─────────────────────────────────────────────────────────────
 const socials = [
@@ -232,7 +232,7 @@ function SocialCard({ social, index }) {
       }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="relative flex items-center gap-4 p-5 rounded-2xl cursor-pointer overflow-hidden"
+      className="relative flex items-center gap-4 p-10 rounded-2xl cursor-pointer overflow-hidden"
       style={{
         background:
           "linear-gradient(135deg, rgba(20,20,20,0.95) 0%, rgba(15,15,15,0.98) 100%)",
@@ -408,7 +408,7 @@ export default function Links() {
         {/* Main Grid: cards | image | cards */}
         <div
           ref={headerRef}
-          className="flex-1 flex items-center justify-center px-4 py-6 gap-6 lg:gap-10"
+          className="flex-1 flex items-center justify-center px-4 py-6 "
         >
           {/* Left Cards */}
           <div className="hidden lg:flex flex-col gap-4 w-80 xl:w-96">
@@ -478,31 +478,19 @@ export default function Links() {
             />
 
             {/* Person image */}
-            <motion.div
-              id="sheikh-image"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-              className="relative z-10"
-            >
-              <img
-                src={sir}
-                alt="Sheikh"
-                className="w-[260px] lg:w-[320px] xl:w-[360px] object-contain object-bottom drop-shadow-2xl"
-                style={{
-                  filter:
-                    "drop-shadow(0 30px 60px rgba(0,0,0,0.8)) drop-shadow(0 0 40px rgba(0,212,255,0.12))",
-                  maxHeight: "520px",
-                }}
-              />
-            </motion.div>
+
+            <img
+              src={sir}
+              alt="Sheikh"
+              className="w-[260px] lg:w-[560px] xl:w-[660px] object-contain object-bottom drop-shadow-2xl"
+            />
 
             {/* Name tag below image */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.6 }}
-              className="relative z-10 mt-3 text-center"
+              className="relative z-10 text-center"
             >
               <div className="cyan-shimmer px-6 py-2 rounded-full border border-[#00d4ff33]">
                 <span
@@ -531,19 +519,6 @@ export default function Links() {
         </div>
 
         {/* Footer */}
-        <div className="text-center pb-6 px-4">
-          <div className="cyan-shimmer h-px w-48 mx-auto rounded-full mb-4" />
-          <p
-            className="text-xs"
-            style={{
-              color: "rgba(0,212,255,0.4)",
-              fontFamily: "'Lato', sans-serif",
-              letterSpacing: "0.15em",
-            }}
-          >
-            &nbsp; Peace &nbsp;
-          </p>
-        </div>
       </div>
     </div>
   );

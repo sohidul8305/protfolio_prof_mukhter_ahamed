@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
+import professor from "../../assets/fbprofile.jpg";
 
 const QUOTES = [
   {
@@ -35,7 +36,6 @@ const QUOTES = [
   },
 ];
 
-const PROFESSOR_IMAGE = "/professor.png";
 const DURATION = 3000;
 
 export default function Quotes() {
@@ -142,9 +142,9 @@ export default function Quotes() {
             {/* Left Image */}
             <div className="lg:w-[300px] flex justify-center items-center p-8">
               <img
-                src={PROFESSOR_IMAGE}
+                src={professor}
                 alt="professor"
-                className="w-40 h-56 object-cover rounded-full border border-cyan-400/30"
+                className="w-50 h-50 object-cover rounded-full border border-cyan-400/30"
               />
             </div>
 

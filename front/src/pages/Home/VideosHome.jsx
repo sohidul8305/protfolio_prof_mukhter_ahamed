@@ -38,7 +38,7 @@ const VideosHome = () => {
   };
 
   return (
-    <section className="py-5 mt-20 md:mt-0 bg-black">
+    <section className="py-5 md:mt-0 bg-black">
       <div className="md:mx-15 px-8">
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
