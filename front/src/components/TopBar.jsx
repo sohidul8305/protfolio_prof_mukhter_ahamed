@@ -24,13 +24,13 @@ const socialLinks = [
   },
   {
     icon: <FaXTwitter />,
-    href: "https://x.com/mokhterahmad?t=DI3e0jCCRqR1dFl15iKdtw&s=09",
+    href: "https://x.com/mokhterahmad",
     label: "X/Twitter",
     hoverColor: "hover:bg-zinc-600",
   },
   {
     icon: <FaInstagram />,
-    href: "instagram.com/mokhter.ahmad/",
+    href: "https://instagram.com/mokhter.ahmad/",
     label: "Instagram",
     hoverColor: "hover:bg-pink-600",
   },
@@ -48,65 +48,57 @@ const socialLinks = [
   },
 ];
 
+// ✅ Edit freely — any length works
 const marqueeText =
-  " স্বাগত জানাই \u00a0\u00a0 ॥ স্বাগত জানাই\u00a0\u00a0স্বাগত জানাই \u00a0\u00a0স্বাগত জানাই ॥ \u00a0\u00a0 স্বাগত জানাই";
+  " আস-সালামু 'আলাইকুম, প্রফেসর মোখতার আহমাদ এর প্রোফাইলে আপনাকে স্বাগতম। ইলম অর্জন একটি বরকতময় ও আবশ্যিক আধ্যাত্মিক যাত্রা, যেখানে ফেরেশতা ও সৃষ্টিকুলও মুমিনের জন্য দোয়া করে। এই পথকে সহজ করতে তারবিয়াহ ডিপ্লোমা ইন ইসলামিক স্টাডিজ প্রোগ্রামে দেশবরেণ্য আলেমদের সান্নিধ্যে ব্যক্তিগত, পারিবারিক ও পেশাগত জীবনকে ইলমের আলোয় আলোকিত করার সুযোগ রয়েছে। প্রোগ্রাম সম্পর্কে বিস্তারিত জানুন।";
+
+const SCROLL_SPEED = 60; // px/sec
 
 export default function TopBar() {
-  const tickerRef = useRef(null);
+  const trackRef = useRef(null);
+  const cloneARef = useRef(null);
   const wrapperRef = useRef(null);
   const iconsRef = useRef([]);
+  const animRef = useRef(null);
 
   useLayoutEffect(() => {
-    const ticker = tickerRef.current;
     const wrapper = wrapperRef.current;
+    const track = trackRef.current;
+    const a = cloneARef.current;
+    if (!wrapper || !track || !a) return;
 
-    if (!ticker || !wrapper) return;
+    const raf = requestAnimationFrame(() => {
+      const singleWidth = a.scrollWidth;
+      const duration = singleWidth / SCROLL_SPEED;
 
-    const wrapperWidth = wrapper.offsetWidth;
-    const textWidth = ticker.scrollWidth;
+      // ✅ KEY FIX: start at x=0 (text already visible from left edge),
+      // animate left by singleWidth, repeat — clone B takes over seamlessly.
+      gsap.set(track, { x: 0 });
 
-    if (!wrapperWidth || !textWidth) return; // safety check
+      animRef.current = gsap.to(track, {
+        x: -singleWidth,
+        duration,
+        ease: "none",
+        repeat: -1,
+        repeatDelay: 0,
+      });
 
-    // Hide before paint
-    gsap.set(wrapper, { visibility: "hidden" });
-
-    // Set initial ticker position
-    gsap.set(ticker, { x: wrapperWidth });
-
-    // Show after setup
-    gsap.set(wrapper, { visibility: "visible" });
-
-    // Ticker animation loop using repeat
-    gsap.to(ticker, {
-      x: -textWidth,
-      duration: (wrapperWidth + textWidth) / 35,
-      ease: "none",
-      repeat: -1,
-      modifiers: {
-        x: (x) => `${parseFloat(x) % (wrapperWidth + textWidth)}px`,
-      },
+      gsap.set(wrapper, { visibility: "visible" });
     });
 
-    // Social Icons Entrance Animation
     gsap.fromTo(
       iconsRef.current,
       { y: -20, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power3.out",
-      },
+      { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" },
     );
 
     return () => {
-      gsap.killTweensOf(ticker);
+      cancelAnimationFrame(raf);
+      animRef.current?.kill();
     };
   }, []);
 
-  // Hover animations
-  const handleEnter = (el) => {
+  const handleEnter = (el) =>
     gsap.to(el, {
       y: -3,
       scale: 1.15,
@@ -114,17 +106,15 @@ export default function TopBar() {
       duration: 0.2,
       ease: "power2.out",
     });
-  };
 
-  const handleLeave = (el) => {
+  const handleLeave = (el) =>
     gsap.to(el, {
       y: 0,
       scale: 1,
-      boxShadow: "0px 0px 0px rgba(0,0,0,0)",
+      boxShadow: "none",
       duration: 0.2,
       ease: "power2.out",
     });
-  };
 
   return (
     <div className="bg-black border-b border-white/10 overflow-hidden">
@@ -139,6 +129,8 @@ export default function TopBar() {
               onMouseEnter={(e) => handleEnter(e.currentTarget)}
               onMouseLeave={(e) => handleLeave(e.currentTarget)}
               aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white ${hoverColor} transition-colors duration-200 text-[15px]`}
             >
               {icon}
@@ -149,11 +141,26 @@ export default function TopBar() {
         {/* Ticker */}
         <div
           ref={wrapperRef}
-          className="hidden md:block flex-1 overflow-hidden ml-4 border max-w-2xl"
+          className="hidden md:block flex-1 overflow-hidden ml-100"
           style={{ visibility: "hidden" }}
         >
-          <div ref={tickerRef} className="inline-flex items-center">
-            <span className="whitespace-nowrap font-serif text-[11px] text-white select-none">
+          {/*
+            Two identical copies sit side by side.
+            We animate from x=0 to x=-singleWidth.
+            At that exact moment, clone B is pixel-perfectly
+            where clone A started → zero gap, zero jump.
+          */}
+          <div ref={trackRef} className="flex will-change-transform">
+            <span
+              ref={cloneARef}
+              className="whitespace-nowrap font-serif text-[11px] text-white select-none pr-20"
+            >
+              {marqueeText}
+            </span>
+            <span
+              aria-hidden="true"
+              className="whitespace-nowrap font-serif text-[11px] text-white select-none pr-20"
+            >
               {marqueeText}
             </span>
           </div>
