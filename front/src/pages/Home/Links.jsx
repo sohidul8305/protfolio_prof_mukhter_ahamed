@@ -9,7 +9,7 @@ const socials = [
     id: "facebook",
     name: "Facebook",
     desc: "Follow and like Official Facebook Page for the latest updates!",
-    count: "9.7M+",
+    count: "1.9M+",
     label: "Followers",
     color: "#1877F2",
     icon: (
@@ -22,7 +22,7 @@ const socials = [
     id: "tiktok",
     name: "TikTok",
     desc: "Catch the latest trends and updates—follow our official TikTok today!",
-    count: "1.3M+",
+    count: "20K+",
     label: "Followers",
     color: "#00d4ff",
     icon: (
@@ -35,7 +35,7 @@ const socials = [
     id: "instagram",
     name: "Instagram",
     desc: "Stay connected! Follow our Instagram for updates and exclusive moments!",
-    count: "612K+",
+    count: "7.2K+",
     label: "Followers",
     color: "#E1306C",
     icon: (
@@ -48,7 +48,7 @@ const socials = [
     id: "youtube",
     name: "Youtube",
     desc: "Don't miss out—like, subscribe, and hit the bell on our YouTube channel!",
-    count: "3.43M+",
+    count: "572K+",
     label: "Subscribers",
     color: "#FF0000",
     icon: (
@@ -61,7 +61,7 @@ const socials = [
     id: "twitter",
     name: "Twitter",
     desc: "Stay updated—follow our official Twitter account for real-time news and insights!",
-    count: "129k+",
+    count: "547",
     label: "Followers",
     color: "#1DA1F2",
     icon: (
@@ -74,7 +74,7 @@ const socials = [
     id: "telegram",
     name: "Telegram",
     desc: "Stay connected! Follow and join our official Telegram channel for exciting content",
-    count: "100+",
+    count: "2.1k+",
     label: "Subscribers",
     color: "#0088CC",
     icon: (

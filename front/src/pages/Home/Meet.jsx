@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router";
 import { gsap } from "gsap";
+import meet from "../../assets/meet.png";
 
 export default function Meet() {
   const navigate = useNavigate();
@@ -87,71 +88,32 @@ export default function Meet() {
           }}
         >
           {/* Image col */}
-          <div className="relative flex-shrink-0 flex items-center justify-center w-64 h-64 lg:w-72 lg:h-72">
+          <div className="relative flex-shrink-0 flex items-center justify-center w-80 h-64 lg:w-[420px] lg:h-72">
             {/* Glow */}
             <div
               ref={glowRef}
-              className="absolute inset-0 rounded-full"
+              className="absolute inset-0"
               style={{
                 background:
                   "radial-gradient(circle, rgba(0,212,255,0.18) 0%, transparent 70%)",
                 filter: "blur(20px)",
               }}
             />
-            {/* Rotating rings */}
-            <svg
-              className="absolute inset-0 w-full h-full spin-slow opacity-15"
-              viewBox="0 0 280 280"
-            >
-              <circle
-                cx="140"
-                cy="140"
-                r="128"
-                fill="none"
-                stroke="#00d4ff"
-                strokeWidth="1"
-                strokeDasharray="6 5"
-              />
-            </svg>
-            <svg
-              className="absolute inset-0 w-full h-full spin-rev opacity-10"
-              viewBox="0 0 280 280"
-            >
-              <circle
-                cx="140"
-                cy="140"
-                r="108"
-                fill="none"
-                stroke="#00d4ff"
-                strokeWidth="0.6"
-                strokeDasharray="3 9"
-              />
-              <polygon
-                points="140,12 160,75 228,75 174,114 194,178 140,140 86,178 106,114 52,75 120,75"
-                fill="none"
-                stroke="#00d4ff"
-                strokeWidth="0.5"
-              />
-            </svg>
 
             {/* Photo */}
             <div
-              className="float-prof relative z-10 w-52 h-52 lg:w-60 lg:h-60 rounded-full overflow-hidden"
+              className="float-prof relative z-10 w-full h-full overflow-hidden"
               style={{
                 border: "3px solid rgba(0,212,255,0.25)",
                 boxShadow:
                   "0 0 40px rgba(0,212,255,0.12), 0 20px 60px rgba(0,0,0,0.7)",
+                borderRadius: "12px",
               }}
             >
               <img
-                src="/professor.png"
+                src={meet}
                 alt="প্রফেসর মোখতার আহমাদ"
-                className="w-full h-full object-cover object-top"
-                onError={(e) => {
-                  e.target.parentNode.style.background =
-                    "linear-gradient(135deg,#0a1a2e,#061219)";
-                  e.target.style.display = "none";
-                }}
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </div>

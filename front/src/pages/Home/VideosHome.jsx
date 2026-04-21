@@ -73,13 +73,16 @@ const VideosHome = () => {
             {episodes.map((episode) => (
               <div
                 key={episode.id}
-                className="md:min-w-[480px] flex-shrink-0 [scroll-snap-align:start] bg-gray-900 rounded-xl overflow-hidden border border-gray-800 shadow hover:shadow-lg transition"
+                className="min-w-[calc(100vw-4rem)] md:min-w-[480px] flex-shrink-0 [scroll-snap-align:start] bg-gray-900 rounded-xl overflow-hidden border border-gray-800 shadow hover:shadow-lg transition"
               >
                 {/* Video */}
-                <div className="relative aspect-video bg-black">
+                <div
+                  className="relative w-full bg-black"
+                  style={{ paddingBottom: "56.25%" }}
+                >
                   {activeVideo === episode.id ? (
                     <iframe
-                      className="w-full h-full border-0"
+                      className="absolute inset-0 w-full h-full border-0"
                       src={`https://www.youtube.com/embed/${episode.videoId}?autoplay=1&rel=0`}
                       title={episode.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -87,7 +90,7 @@ const VideosHome = () => {
                     />
                   ) : (
                     <div
-                      className="w-full h-full relative cursor-pointer"
+                      className="absolute inset-0 w-full h-full cursor-pointer"
                       onClick={() => setActiveVideo(episode.id)}
                     >
                       {/* Thumbnail */}
@@ -97,7 +100,7 @@ const VideosHome = () => {
                         className="w-full h-full object-cover"
                       />
 
-                      {/* Black Play Button */}
+                      {/* Play Button */}
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-16 h-16 bg-black/80 rounded-full flex items-center justify-center hover:scale-110 transition duration-200">
                           <svg
@@ -115,7 +118,7 @@ const VideosHome = () => {
                 </div>
 
                 {/* Info */}
-                <div className="flex items-center gap-3 px-4 py-3">
+                <div className="flex items-center gap-3 px-4 md:py-3">
                   <span className="bg-white text-black text-[0.65rem] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">
                     New
                   </span>

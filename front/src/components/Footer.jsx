@@ -25,10 +25,22 @@ const NAV_LINKS = [
   {
     heading: "সোশ্যাল",
     links: [
-      { label: "Facebook", href: "https://facebook.com", external: true },
-      { label: "YouTube", href: "https://youtube.com", external: true },
-      { label: "Telegram", href: "https://t.me", external: true },
-      { label: "Twitter / X", href: "https://twitter.com", external: true },
+      {
+        label: "Facebook",
+        href: "https://www.facebook.com/MdMokhterAhmad",
+        external: true,
+      },
+      {
+        label: "YouTube",
+        href: "https://www.youtube.com/@mokhterahmad",
+        external: true,
+      },
+      { label: "Telegram", href: "https://t.me/mokhterahmad", external: true },
+      {
+        label: "Twitter / X",
+        href: "https://x.com/mokhterahmad",
+        external: true,
+      },
     ],
   },
 ];
