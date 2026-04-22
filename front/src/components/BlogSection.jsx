@@ -3,6 +3,13 @@ import { motion } from "framer-motion";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
+// Strip HTML tags to get plain text for the card preview
+function stripHtml(html) {
+  const div = document.createElement("div");
+  div.innerHTML = html;
+  return div.textContent || div.innerText || "";
+}
+
 export default function BlogSection() {
   const [blogs, setBlogs] = useState([]);
   const [selected, setSelected] = useState(null);
@@ -11,9 +18,6 @@ export default function BlogSection() {
     fetch(`${API}/blogs`)
       .then((r) => r.json())
       .then(setBlogs);
-    {
-      console.log("hello");
-    }
   }, []);
 
   if (!blogs.length) return null;
@@ -60,8 +64,9 @@ export default function BlogSection() {
                 <h3 className="text-white font-semibold text-lg mb-2 line-clamp-2">
                   {blog.title}
                 </h3>
+                {/* Strip HTML so the card shows plain text */}
                 <p className="text-gray-500 text-sm line-clamp-3">
-                  {blog.content}
+                  {stripHtml(blog.content)}
                 </p>
                 <p className="text-blue-500 text-sm mt-4 font-medium">
                   Read more →
@@ -95,9 +100,13 @@ export default function BlogSection() {
                 {selected.author} ·{" "}
                 {new Date(selected.createdAt).toLocaleDateString()}
               </p>
-              <p className="text-gray-300 leading-relaxed whitespace-pre-wrap">
-                {selected.content}
-              </p>
+
+              {/* Render HTML content from the rich-text editor */}
+              <div
+                className="text-gray-300 leading-relaxed prose prose-invert prose-img:rounded-xl prose-img:my-4 max-w-none"
+                dangerouslySetInnerHTML={{ __html: selected.content }}
+              />
+
               <button
                 onClick={() => setSelected(null)}
                 className="mt-8 text-gray-500 hover:text-white transition text-sm"
