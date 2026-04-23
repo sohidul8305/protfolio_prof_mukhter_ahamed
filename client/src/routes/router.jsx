@@ -24,6 +24,8 @@ import CounselingForm from "../pages/Home/Form/CounselingForm";
 import AdminMeet from "../admin/AdminMeet";
 import Counseling from "../pages/Home/Counseling/counseling";
 import AdminCounseling from "../admin/AdminCounseling";
+import AdminNewsletter from "../admin/AdminNewsLetter";
+import AdminContact from "../admin/AdminContact";
 
 const router = createBrowserRouter([
   {
@@ -58,6 +60,8 @@ const router = createBrowserRouter([
       { path: "events", element: <AdminEvents /> },
       { path: "meet", element: <AdminMeet /> },
       { path: "counseling", element: <AdminCounseling /> },
+      { path: "newsletter", element: <AdminNewsletter /> },
+      { path: "contact", element: <AdminContact /> },
     ],
   },
 ]);

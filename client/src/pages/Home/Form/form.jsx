@@ -105,7 +105,7 @@ export default function Form() {
 
   return (
     <div
-      className="min-h-screen w-full relative overflow-hidden py-12 px-4"
+      className="min-h-screen w-full relative overflow-hidden py-12 pt-20 px-4"
       style={{ background: "#04080b" }}
     >
       <style>{`

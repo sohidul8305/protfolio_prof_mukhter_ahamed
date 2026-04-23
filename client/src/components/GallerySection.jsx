@@ -23,7 +23,7 @@ export default function GallerySection() {
     active === "all" ? items : items.filter((i) => i.category === active);
 
   return (
-    <section className="bg-black py-20 px-4 md:px-12" id="gallery">
+    <section className="bg-black pb-5 px-4 md:px-12" id="gallery">
       <div className="max-w-6xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

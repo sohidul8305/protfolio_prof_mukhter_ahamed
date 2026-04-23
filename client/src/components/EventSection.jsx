@@ -51,7 +51,7 @@ export default function EventSection() {
   const ended = events.filter((e) => e.end < now);
 
   return (
-    <section className="bg-black py-20 px-4 md:px-12" id="events">
+    <section className="bg-black pb-5 px-4 md:px-12" id="events">
       <div className="max-w-6xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

@@ -12,6 +12,8 @@ const sections = [
   { label: "Events", path: "/admin/events", icon: "📅" },
   { label: "Meet", path: "/admin/meet", icon: "🤝" },
   { label: "counseling", path: "/admin/counseling", icon: "🫂" },
+  { label: "NewsLetter", path: "/admin/newsletter", icon: "📧" },
+  { label: "contact", path: "/admin/contact", icon: "📧" },
 ];
 
 export default function AdminLayout() {

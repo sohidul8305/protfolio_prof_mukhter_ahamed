@@ -9,17 +9,17 @@ const NAV_LINKS = [
     heading: "প্রধান",
     links: [
       { label: "হোম", href: "/" },
-      { label: "আসন্ন প্রোগ্রাম", href: "/#events" },
-      { label: "বই সমূহ", href: "/#books" },
-      { label: "উদ্ধৃতি", href: "/#quotes" },
+      { label: "আসন্ন প্রোগ্রাম", href: "/events" },
+      { label: "বই সমূহ", href: "/books" },
+      { label: "উদ্ধৃতি", href: "#quotes" },
     ],
   },
   {
     heading: "সেবা",
     links: [
-      { label: "কাউন্সেলিং", href: "/counseling" },
+      { label: "কাউন্সেলিং", href: "/counselingform" },
       { label: "সাক্ষাৎ আবেদন", href: "/meet/form" },
-      { label: "যোগাযোগ", href: "/#contact" },
+      { label: "যোগাযোগ", href: "/contact" },
     ],
   },
   {
@@ -48,7 +48,7 @@ const NAV_LINKS = [
 const SOCIALS = [
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/MdMokhterAhmad",
     color: "#1877F2",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -58,7 +58,7 @@ const SOCIALS = [
   },
   {
     label: "YouTube",
-    href: "https://youtube.com",
+    href: "https://www.youtube.com/@mokhterahmad",
     color: "#FF0000",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -68,7 +68,7 @@ const SOCIALS = [
   },
   {
     label: "Telegram",
-    href: "https://t.me",
+    href: "https://t.me/mokhterahmad",
     color: "#0088CC",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -78,7 +78,7 @@ const SOCIALS = [
   },
   {
     label: "Twitter",
-    href: "https://twitter.com",
+    href: "https://x.com/mokhterahmad",
     color: "#e0f8ff",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -584,8 +584,8 @@ export default function Footer() {
                       <polyline points="22,6 12,13 2,6" />
                     </svg>
                   ),
-                  text: "info@assunnah.org",
-                  href: "mailto:info@assunnah.org",
+                  text: "mokhterahmad.info@gmail.com",
+                  href: "mailto:mokhterahmad.info@gmail.com",
                 },
                 {
                   icon: (
@@ -599,8 +599,8 @@ export default function Footer() {
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.33 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z" />
                     </svg>
                   ),
-                  text: "+880 1700-000000",
-                  href: "tel:+8801700000000",
+                  text: "+8801841-515454",
+                  href: "tel:+8801841-515454",
                 },
                 {
                   icon: (

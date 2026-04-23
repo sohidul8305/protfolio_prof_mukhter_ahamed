@@ -118,7 +118,7 @@ export default function CounselingForm() {
 
   return (
     <div
-      className="min-h-screen w-full relative overflow-hidden py-12 px-4"
+      className="min-h-screen w-full relative overflow-hidden py-12 md:pt-20 px-4"
       style={{ background: "#04080b" }}
     >
       <style>{`

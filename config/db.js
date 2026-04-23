@@ -7,7 +7,7 @@ const connectDB = async () => {
     const client = new MongoClient(process.env.MONGO_URI);
     await client.connect();
     db = client.db(process.env.DB_NAME || "islamic-scholar");
-    console.log("MongoDB Atlas connected (raw driver)");
+    console.log("MongoDB Atlas connected");
   } catch (err) {
     console.error("DB connection failed:", err.message);
     process.exit(1);
