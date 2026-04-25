@@ -172,6 +172,7 @@ const inputStyle = {
   fontSize: 15,
   outline: "none",
   transition: "border-color .2s, box-shadow .2s",
+  boxSizing: "border-box",
 };
 
 function Field({ label, required, children }) {
@@ -330,7 +331,10 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen w-full" style={{ background: "#04080b" }}>
+    <div
+      className="min-h-screen w-full"
+      style={{ background: "#04080b", overflowX: "hidden" }}
+    >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap');
 
@@ -352,13 +356,38 @@ export default function Contact() {
           background-size: 200% auto;
           animation: shimmer-c 3.5s linear infinite;
         }
+
+        /* FIX: Mobile responsive overrides */
+        @media (max-width: 640px) {
+          .hero-section {
+            padding-top: 5rem !important;
+            padding-bottom: 4rem !important;
+          }
+          .orbit-ring-lg {
+            width: 260px !important;
+            height: 260px !important;
+          }
+          .orbit-ring-sm {
+            width: 160px !important;
+            height: 160px !important;
+          }
+          .contact-card-hover:hover {
+            transform: none !important;
+          }
+          .social-row-hover:hover {
+            transform: none !important;
+          }
+        }
       `}</style>
 
       {/* ── Hero banner ──────────────────────────────────────────────────── */}
       <div
-        className="relative overflow-hidden pt-28 pb-32 px-4"
+        className="hero-section relative overflow-hidden px-4"
         style={{
           background: "linear-gradient(180deg, #060e14 0%, #04080b 100%)",
+          /* FIX: Use clamp for padding so it scales down on mobile */
+          paddingTop: "clamp(4rem, 12vw, 7rem)",
+          paddingBottom: "clamp(3rem, 10vw, 8rem)",
         }}
       >
         {/* BG pattern */}
@@ -385,12 +414,16 @@ export default function Contact() {
         </svg>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_30%,rgba(0,212,255,0.06)_0%,transparent_70%)]" />
 
-        {/* Orbit decorations */}
+        {/* FIX: Orbit decorations — clamped size so they don't overflow on mobile */}
         <div
           ref={orbitRef}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-[0.05] pointer-events-none"
+          className="orbit-ring-lg absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none"
+          style={{
+            width: "clamp(220px, 60vw, 500px)",
+            height: "clamp(220px, 60vw, 500px)",
+          }}
         >
-          <svg viewBox="0 0 500 500">
+          <svg viewBox="0 0 500 500" style={{ width: "100%", height: "100%" }}>
             <circle
               cx="250"
               cy="250"
@@ -413,9 +446,13 @@ export default function Contact() {
         </div>
         <div
           ref={orbitRef2}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 opacity-[0.07] pointer-events-none"
+          className="orbit-ring-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.07] pointer-events-none"
+          style={{
+            width: "clamp(130px, 35vw, 320px)",
+            height: "clamp(130px, 35vw, 320px)",
+          }}
         >
-          <svg viewBox="0 0 300 300">
+          <svg viewBox="0 0 300 300" style={{ width: "100%", height: "100%" }}>
             <polygon
               points="150,10 172,78 244,78 186,120 208,192 150,150 92,192 114,120 56,78 128,78"
               fill="none"
@@ -446,7 +483,7 @@ export default function Contact() {
           <h1
             style={{
               fontFamily: "'Anek Bangla', sans-serif",
-              fontSize: "clamp(32px, 6vw, 60px)",
+              fontSize: "clamp(28px, 7vw, 60px)",
               fontWeight: 700,
               color: "#e0f8ff",
               lineHeight: 1.2,
@@ -459,7 +496,7 @@ export default function Contact() {
           <p
             style={{
               fontFamily: "'Anek Bangla', sans-serif",
-              fontSize: 16,
+              fontSize: "clamp(14px, 3.5vw, 16px)",
               color: "rgba(180,240,255,0.45)",
               lineHeight: 1.85,
             }}
@@ -483,9 +520,9 @@ export default function Contact() {
       </div>
 
       {/* ── Contact cards ───────────────────────────────────────────────── */}
-      {/* FIX: changed from -mt-4 to mt-8 to prevent icon clipping at top */}
-      <div className="max-w-6xl mx-auto px-4 mt-8 mb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* FIX: Removed negative margin entirely; use positive mt for clean spacing */}
+      <div className="max-w-6xl mx-auto px-4 mt-8 mb-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {CONTACT_CARDS.map((card, i) => (
             <motion.div
               key={card.label}
@@ -515,15 +552,16 @@ export default function Contact() {
       </div>
 
       {/* ── Map + Form ──────────────────────────────────────────────────── */}
-      <div className="max-w-6xl mx-auto px-4 mb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="max-w-6xl mx-auto px-4 mb-14">
+        {/* FIX: Stack map above form on mobile, side-by-side on lg */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Map */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="flex flex-col gap-6"
+            className="flex flex-col gap-5"
           >
             <div
               className="rounded-3xl overflow-hidden"
@@ -532,10 +570,13 @@ export default function Contact() {
                 boxShadow: "0 20px 60px rgba(0,0,0,0.4)",
               }}
             >
-              {/* Map embed */}
+              {/* FIX: Use a fixed height on mobile instead of padding-bottom % */}
               <div
                 className="relative"
-                style={{ paddingBottom: "60%", background: "#061018" }}
+                style={{
+                  height: "clamp(200px, 50vw, 340px)",
+                  background: "#061018",
+                }}
               >
                 <iframe
                   title="অফিসের অবস্থান"
@@ -550,7 +591,6 @@ export default function Contact() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                {/* Map overlay label */}
                 <div
                   className="absolute bottom-4 left-4 px-4 py-2 rounded-xl"
                   style={{
@@ -584,7 +624,7 @@ export default function Contact() {
 
             {/* Social media links */}
             <div
-              className="rounded-3xl p-6"
+              className="rounded-3xl p-5 sm:p-6"
               style={{
                 background:
                   "linear-gradient(135deg,rgba(8,18,26,0.98),rgba(4,10,15,1))",
@@ -603,7 +643,7 @@ export default function Contact() {
               >
                 সোশ্যাল মিডিয়ায় যুক্ত হন
               </p>
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {SOCIALS.map((s) => (
                   <a
                     key={s.label}
@@ -657,7 +697,7 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.1 }}
           >
             <div
-              className="rounded-3xl p-8 h-full"
+              className="rounded-3xl p-5 sm:p-8"
               style={{
                 background:
                   "linear-gradient(135deg,rgba(8,18,26,0.98),rgba(4,10,15,1))",
@@ -753,7 +793,8 @@ export default function Contact() {
                     onSubmit={handleSubmit}
                     className="space-y-5"
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {/* FIX: On mobile stack name/email vertically; side-by-side on sm+ */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                       <Field label="আপনার নাম" required>
                         <input
                           className="c-input"
@@ -790,7 +831,7 @@ export default function Contact() {
                         className="c-input"
                         style={{
                           ...inputStyle,
-                          minHeight: 150,
+                          minHeight: 130,
                           resize: "vertical",
                         }}
                         placeholder="আপনার বার্তা এখানে লিখুন..."
@@ -857,7 +898,7 @@ export default function Contact() {
       </div>
 
       {/* ── FAQ ─────────────────────────────────────────────────────────── */}
-      <div className="max-w-3xl mx-auto px-4 mb-24">
+      <div className="max-w-3xl mx-auto px-4 mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -885,7 +926,7 @@ export default function Contact() {
       </div>
 
       {/* ── Bottom ornament ─────────────────────────────────────────────── */}
-      <div className="text-center pb-12">
+      <div className="text-center pb-10">
         <div className="flex items-center justify-center gap-4">
           <div className="c-shimmer h-px w-20 rounded-full" />
           <span
@@ -906,16 +947,18 @@ export default function Contact() {
 function CardInner({ card }) {
   return (
     <div
-      className="h-full p-5 rounded-2xl"
+      className="h-full rounded-2xl"
+      /* FIX: Smaller padding on mobile so cards fit in 2-col grid */
       style={{
+        padding: "clamp(12px, 3vw, 20px)",
         background:
           "linear-gradient(135deg,rgba(8,18,26,0.97),rgba(4,10,15,1))",
         border: `1px solid ${card.color}22`,
-        boxShadow: `0 8px 30px rgba(0,0,0,0.3)`,
+        boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
       }}
     >
       <div
-        className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
+        className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3"
         style={{
           background: `${card.color}18`,
           border: `1px solid ${card.color}33`,
@@ -927,9 +970,9 @@ function CardInner({ card }) {
       <p
         style={{
           fontFamily: "'Anek Bangla', sans-serif",
-          fontSize: 12,
+          fontSize: 11,
           color: `${card.color}99`,
-          marginBottom: 4,
+          marginBottom: 3,
           letterSpacing: "0.06em",
         }}
       >
@@ -938,7 +981,7 @@ function CardInner({ card }) {
       <p
         style={{
           fontFamily: "'Anek Bangla', sans-serif",
-          fontSize: 15,
+          fontSize: "clamp(12px, 2.5vw, 15px)",
           fontWeight: 700,
           color: "#e0f8ff",
           marginBottom: 3,
@@ -950,7 +993,7 @@ function CardInner({ card }) {
       <p
         style={{
           fontFamily: "'Anek Bangla', sans-serif",
-          fontSize: 12,
+          fontSize: "clamp(10px, 2vw, 12px)",
           color: "rgba(180,240,255,0.38)",
           lineHeight: 1.6,
         }}

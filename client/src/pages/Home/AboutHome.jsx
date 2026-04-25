@@ -19,7 +19,7 @@ const tags = ["Tarbiyah Academy", "Online Madrasa", "Tarbiyah Institute"];
 
 function Bg() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none  ">
       <div className="absolute inset-0" style={{ background: "#04080f" }} />
       <svg
         className="absolute inset-0 w-full h-full opacity-[0.025]"
@@ -115,7 +115,7 @@ export default function AboutHome() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden py-20 px-4"
+      className="relative w-full overflow-hidden py-20 px-4 "
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;0,800;1,400&family=Hind+Siliguri:wght@400;500;600;700&display=swap');

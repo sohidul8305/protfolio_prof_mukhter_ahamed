@@ -5,7 +5,7 @@ const connectDB = async () => {
   try {
     const client = new MongoClient(process.env.MONGO_URI, {
       tls: true,
-      tlsAllowInvalidCertificates: true,  // ← fixes SSL error
+      tlsAllowInvalidCertificates: true, // ← fixes SSL error
       serverSelectionTimeoutMS: 5000,
     });
     await client.connect();
