@@ -8,7 +8,7 @@ import Videos from "../pages/Videos/videos";
 import Gallery from "../pages/Gallery/gallery";
 import Blogs from "../pages/Blogs/Blogs";
 import Books from "../pages/Home/Books";
-import Contacts from "../pages/Contacts/Contacts";
+import Contacts from "../pages/Contacts/contacts";
 import Events from "../pages/events/Events";
 
 import AdminLogin from "../admin/AdminLogin";
@@ -26,11 +26,13 @@ import Counseling from "../pages/Home/Counseling/counseling";
 import AdminCounseling from "../admin/AdminCounseling";
 import AdminNewsletter from "../admin/AdminNewsLetter";
 import AdminContact from "../admin/AdminContact";
+import NotFound from "../components/NotFound";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout />,
+    errorElement: <NotFound />,
     children: [
       { index: true, element: <Home /> },
       { path: "about", element: <About /> },

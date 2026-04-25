@@ -7,11 +7,13 @@ import TopBar from "../components/TopBar";
 import CursorRadiant from "../components/CursorRadiant";
 import Form from "../pages/Home/Form/form";
 import ScrollToTop from "../components/ScrollToTop";
+import PageLoader from "../components/PageLoader";
 
 const MainLayout = () => {
   return (
     <div>
       <ScrollToTop />
+      <PageLoader />
       <CursorRadiant />
       <TopBar />
       <Navbar />
