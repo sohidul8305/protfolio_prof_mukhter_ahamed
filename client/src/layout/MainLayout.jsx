@@ -6,10 +6,12 @@ import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import CursorRadiant from "../components/CursorRadiant";
 import Form from "../pages/Home/Form/form";
+import ScrollToTop from "../components/ScrollToTop";
 
 const MainLayout = () => {
   return (
     <div>
+      <ScrollToTop />
       <CursorRadiant />
       <TopBar />
       <Navbar />
