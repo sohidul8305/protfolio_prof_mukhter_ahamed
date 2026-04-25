@@ -254,31 +254,6 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* ── Mobile arrows ── */}
-        <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 z-20 md:hidden">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              prev_();
-              startTimer();
-            }}
-            className="w-12 h-12 rounded-full bg-black/40 text-white active:scale-90 transition"
-          >
-            ←
-          </button>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              next();
-              startTimer();
-            }}
-            className="w-12 h-12 rounded-full bg-black/40 text-white active:scale-90 transition"
-          >
-            →
-          </button>
-        </div>
-
         {/* ── Progress bar ── */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10 z-20">
           <div

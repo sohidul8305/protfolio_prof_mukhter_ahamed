@@ -50,7 +50,7 @@ const CursorRadiant = () => {
       {/* Small sharp cursor */}
       <div
         ref={cursorRef}
-        className="fixed w-3 h-3 rounded-full pointer-events-none bg-cyan-400 shadow-[0_0_8px_#0ff,0_0_16px_#0ff,0_0_32px_#0ff] z-[9999] -translate-x-1/2 -translate-y-1/2"
+        className="fixed hidden md:block w-3 h-3 rounded-full pointer-events-none bg-cyan-400 shadow-[0_0_8px_#0ff,0_0_16px_#0ff,0_0_32px_#0ff] z-[9999] -translate-x-1/2 -translate-y-1/2"
       ></div>
 
       {/* Inner glow */}

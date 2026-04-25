@@ -8,7 +8,7 @@ import Videos from "../pages/Videos/videos";
 import Gallery from "../pages/Gallery/gallery";
 import Blogs from "../pages/Blogs/Blogs";
 import Books from "../pages/Home/Books";
-import Contacts from "../pages/Contacts/contacts";
+import Contacts from "../pages/Contacts/Contacts";
 import Events from "../pages/events/Events";
 
 import AdminLogin from "../admin/AdminLogin";
