@@ -7,7 +7,7 @@ const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 /* ─── Toast ─── */
 function Toast({ toasts }) {
   return (
-    <div className="fixed top-6 right-6 z-50 flex flex-col gap-2 pointer-events-none">
+    <div className="fixed top-4 right-4 left-4 sm:left-auto sm:right-6 sm:top-6 z-50 flex flex-col gap-2 pointer-events-none">
       {toasts.map((t) => (
         <div
           key={t.id}
@@ -68,8 +68,8 @@ function Toast({ toasts }) {
 function DeleteModal({ blog, onConfirm, onCancel }) {
   if (!blog) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-      <div className="bg-gray-950 border border-red-900/50 rounded-2xl p-6 w-80 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+      <div className="bg-gray-950 border border-red-900/50 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
         <div className="flex items-center gap-3 mb-3">
           <div className="w-10 h-10 rounded-full bg-red-950 flex items-center justify-center flex-shrink-0">
             <svg
@@ -100,13 +100,13 @@ function DeleteModal({ blog, onConfirm, onCancel }) {
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 py-2 rounded-xl border border-gray-700 text-gray-400 hover:text-white hover:border-gray-500 text-sm transition"
+            className="flex-1 py-2.5 rounded-xl border border-gray-700 text-gray-400 hover:text-white hover:border-gray-500 text-sm transition"
           >
             Cancel
           </button>
           <button
             onClick={onConfirm}
-            className="flex-1 py-2 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-medium transition"
+            className="flex-1 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-medium transition"
           >
             Delete
           </button>
@@ -139,17 +139,21 @@ function ToolBtn({ title, active, onClick, children }) {
 }
 
 function Divider() {
-  return <div className="w-px h-6 bg-gray-700 mx-1" />;
+  return <div className="w-px h-6 bg-gray-700 mx-0.5" />;
 }
 
 /* ─── Rich Text Editor ─── */
-function RichEditor({ onMount, onChange, onToast }) {
+function RichEditor({ onMount, onChange, onToast, initialHTML }) {
   const editorRef = useRef(null);
   const [activeFormats, setActiveFormats] = useState({});
   const [imgUploading, setImgUploading] = useState(false);
   const fileInputRef = useRef(null);
 
   useEffect(() => {
+    // Populate with initial content (edit mode)
+    if (editorRef.current && initialHTML) {
+      editorRef.current.innerHTML = initialHTML;
+    }
     onMount?.({
       reset: () => {
         if (editorRef.current) editorRef.current.innerHTML = "";
@@ -195,11 +199,8 @@ function RichEditor({ onMount, onChange, onToast }) {
     const selectedText = sel?.toString();
     const url = window.prompt("Enter URL:", "https://");
     if (url) {
-      if (selectedText) {
-        exec("createLink", url);
-      } else {
-        exec("insertHTML", `<a href="${url}" target="_blank">${url}</a>`);
-      }
+      if (selectedText) exec("createLink", url);
+      else exec("insertHTML", `<a href="${url}" target="_blank">${url}</a>`);
     }
   };
 
@@ -235,7 +236,7 @@ function RichEditor({ onMount, onChange, onToast }) {
 
   return (
     <div className="border border-blue-900 rounded-2xl overflow-hidden bg-black focus-within:border-blue-500 transition-colors">
-      <div className="flex flex-wrap items-center gap-0.5 px-3 py-2 bg-gray-950 border-b border-blue-900">
+      <div className="flex flex-wrap items-center gap-0.5 px-2 py-2 bg-gray-950 border-b border-blue-900 overflow-x-auto">
         <select
           onMouseDown={(e) => e.stopPropagation()}
           onChange={(e) => {
@@ -244,7 +245,7 @@ function RichEditor({ onMount, onChange, onToast }) {
             editorRef.current?.focus();
           }}
           defaultValue=""
-          className="bg-gray-800 text-gray-300 text-xs rounded-lg px-2 py-1.5 border border-gray-700 focus:outline-none focus:border-blue-500 mr-1"
+          className="bg-gray-800 text-gray-300 text-xs rounded-lg px-2 py-1.5 border border-gray-700 focus:outline-none focus:border-blue-500 mr-1 flex-shrink-0"
         >
           <option value="" disabled>
             Heading
@@ -407,7 +408,7 @@ function RichEditor({ onMount, onChange, onToast }) {
           </svg>
         </ToolBtn>
         <Divider />
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 flex-shrink-0">
           {colors.map((c) => (
             <button
               key={c}
@@ -416,7 +417,7 @@ function RichEditor({ onMount, onChange, onToast }) {
                 e.preventDefault();
                 exec("foreColor", c);
               }}
-              className="w-4 h-4 rounded-full border border-gray-700 hover:scale-125 transition-transform"
+              className="w-4 h-4 rounded-full border border-gray-700 hover:scale-125 transition-transform flex-shrink-0"
               style={{ backgroundColor: c }}
             />
           ))}
@@ -431,7 +432,7 @@ function RichEditor({ onMount, onChange, onToast }) {
         onKeyUp={updateFormats}
         onMouseUp={updateFormats}
         onKeyDown={handleKeyDown}
-        className="min-h-64 px-6 py-5 text-gray-200 focus:outline-none leading-relaxed"
+        className="min-h-64 px-4 sm:px-6 py-5 text-gray-200 focus:outline-none leading-relaxed"
         style={{ fontFamily: "'Georgia', serif", fontSize: "15px" }}
         data-placeholder="Start writing your blog post here..."
       />
@@ -454,16 +455,20 @@ function RichEditor({ onMount, onChange, onToast }) {
   );
 }
 
+/* ─── Empty form state ─── */
+const EMPTY_FORM = {
+  title: "",
+  content: "",
+  author: "Admin",
+  imageUrl: "",
+  publicId: "",
+};
+
 /* ─── Main AdminBlogs ─── */
 export default function AdminBlogs() {
   const [blogs, setBlogs] = useState([]);
-  const [form, setForm] = useState({
-    title: "",
-    content: "",
-    author: "Admin",
-    imageUrl: "",
-    publicId: "",
-  });
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [editingId, setEditingId] = useState(null); // null = create, id string = edit
   const [coverFile, setCoverFile] = useState(null);
   const [coverUploading, setCoverUploading] = useState(false);
   const [publishing, setPublishing] = useState(false);
@@ -472,6 +477,7 @@ export default function AdminBlogs() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const editorAPI = useRef(null);
   const coverInputRef = useRef(null);
+  const formRef = useRef(null);
 
   const { isAdmin } = useAdmin();
   const navigate = useNavigate();
@@ -504,6 +510,35 @@ export default function AdminBlogs() {
     }
   };
 
+  /* ─── Start editing ─── */
+  const startEdit = (blog) => {
+    setEditingId(blog._id);
+    setForm({
+      title: blog.title,
+      content: blog.content,
+      author: blog.author,
+      imageUrl: blog.imageUrl,
+      publicId: blog.publicId || "",
+    });
+    setCoverFile(null);
+    if (coverInputRef.current) coverInputRef.current.value = "";
+    setPreview(false);
+    setTimeout(
+      () =>
+        formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      50,
+    );
+  };
+
+  /* ─── Cancel editing ─── */
+  const cancelEdit = () => {
+    setEditingId(null);
+    setForm(EMPTY_FORM);
+    setCoverFile(null);
+    if (coverInputRef.current) coverInputRef.current.value = "";
+    setPreview(false);
+  };
+
   const handleCoverUpload = async () => {
     if (!coverFile) return;
     setCoverUploading(true);
@@ -532,21 +567,18 @@ export default function AdminBlogs() {
     }
   };
 
+  /* ─── Create ─── */
   const handleAdd = async (e) => {
     e.preventDefault();
-
     const currentContent = editorAPI.current?.getHTML() || form.content;
-
     if (!form.imageUrl) {
       showToast("error", "Please upload a cover image first");
       return;
     }
-    const stripped = currentContent.replace(/<[^>]+>/g, "").trim();
-    if (!stripped) {
+    if (!currentContent.replace(/<[^>]+>/g, "").trim()) {
       showToast("error", "Content cannot be empty");
       return;
     }
-
     setPublishing(true);
     try {
       const res = await fetch(`${API}/blogs`, {
@@ -554,21 +586,12 @@ export default function AdminBlogs() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, content: currentContent }),
       });
-      if (!res.ok) throw new Error("Server error");
-
-      // Reset all state cleanly
-      setForm({
-        title: "",
-        content: "",
-        author: "Admin",
-        imageUrl: "",
-        publicId: "",
-      });
+      if (!res.ok) throw new Error();
+      setForm(EMPTY_FORM);
       setCoverFile(null);
       if (coverInputRef.current) coverInputRef.current.value = "";
       editorAPI.current?.reset();
       setPreview(false);
-
       showToast("success", "Blog published successfully!");
       fetchBlogs();
     } catch {
@@ -578,6 +601,37 @@ export default function AdminBlogs() {
     }
   };
 
+  /* ─── Update ─── */
+  const handleUpdate = async (e) => {
+    e.preventDefault();
+    const currentContent = editorAPI.current?.getHTML() || form.content;
+    if (!form.imageUrl) {
+      showToast("error", "Please upload a cover image first");
+      return;
+    }
+    if (!currentContent.replace(/<[^>]+>/g, "").trim()) {
+      showToast("error", "Content cannot be empty");
+      return;
+    }
+    setPublishing(true);
+    try {
+      const res = await fetch(`${API}/blogs/${editingId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, content: currentContent }),
+      });
+      if (!res.ok) throw new Error();
+      showToast("success", "Blog updated successfully!");
+      cancelEdit();
+      fetchBlogs();
+    } catch {
+      showToast("error", "Failed to update. Please try again.");
+    } finally {
+      setPublishing(false);
+    }
+  };
+
+  /* ─── Delete ─── */
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
@@ -586,6 +640,7 @@ export default function AdminBlogs() {
       });
       if (!res.ok) throw new Error();
       showToast("success", `"${deleteTarget.title}" deleted`);
+      if (editingId === deleteTarget._id) cancelEdit();
       fetchBlogs();
     } catch {
       showToast("error", "Failed to delete blog");
@@ -594,8 +649,10 @@ export default function AdminBlogs() {
     }
   };
 
+  const isEditing = !!editingId;
+
   return (
-    <div className="min-h-screen bg-black text-white p-6 pt-20">
+    <div className="min-h-screen bg-black text-white p-4 sm:p-6 pt-20">
       <Toast toasts={toasts} />
       <DeleteModal
         blog={deleteTarget}
@@ -605,17 +662,19 @@ export default function AdminBlogs() {
 
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-start sm:items-center justify-between mb-6 sm:mb-8 gap-3">
           <div>
-            <h2 className="text-2xl font-bold text-blue-400">Manage Blogs</h2>
-            <p className="text-gray-600 text-sm mt-0.5">
+            <h2 className="text-xl sm:text-2xl font-bold text-blue-400">
+              Manage Blogs
+            </h2>
+            <p className="text-gray-600 text-xs sm:text-sm mt-0.5">
               Rich text editor — format, link, embed images
             </p>
           </div>
           <button
             type="button"
             onClick={() => setPreview((v) => !v)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-all
+            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all flex-shrink-0
               ${preview ? "bg-blue-700 border-blue-500 text-white" : "border-blue-900 text-blue-400 hover:bg-blue-950"}`}
           >
             <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
@@ -626,29 +685,71 @@ export default function AdminBlogs() {
           </button>
         </div>
 
-        {/* Form */}
+        {/* ─── Form ─── */}
         <form
-          onSubmit={handleAdd}
-          className="bg-gray-950 border border-blue-900 rounded-2xl p-6 mb-10 space-y-4"
+          ref={formRef}
+          onSubmit={isEditing ? handleUpdate : handleAdd}
+          className={`border rounded-2xl p-4 sm:p-6 mb-8 sm:mb-10 space-y-4 transition-all
+            ${isEditing ? "bg-gray-950 border-yellow-700/60" : "bg-gray-950 border-blue-900"}`}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Edit mode banner */}
+          {isEditing && (
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-yellow-950/60 border border-yellow-700/50">
+              <div className="flex items-center gap-2 min-w-0">
+                <svg
+                  width="13"
+                  height="13"
+                  fill="currentColor"
+                  className="text-yellow-400 flex-shrink-0"
+                  viewBox="0 0 16 16"
+                >
+                  <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z" />
+                </svg>
+                <span className="text-yellow-300 text-xs font-medium truncate">
+                  Editing:{" "}
+                  <span className="text-yellow-100 font-semibold">
+                    {form.title || "Untitled"}
+                  </span>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={cancelEdit}
+                className="flex items-center gap-1 text-yellow-600 hover:text-yellow-300 text-xs font-medium transition flex-shrink-0"
+              >
+                <svg
+                  width="11"
+                  height="11"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                >
+                  <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854z" />
+                </svg>
+                Discard
+              </button>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <input
-              className="sm:col-span-2 bg-black border border-blue-900 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-lg font-semibold"
+              className={`sm:col-span-2 bg-black border rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none transition-colors text-base sm:text-lg font-semibold
+                ${isEditing ? "border-yellow-700/60 focus:border-yellow-500" : "border-blue-900 focus:border-blue-500"}`}
               placeholder="Blog Title"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               required
             />
             <input
-              className="bg-black border border-blue-900 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors"
+              className={`bg-black border rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none transition-colors
+                ${isEditing ? "border-yellow-700/60 focus:border-yellow-500" : "border-blue-900 focus:border-blue-500"}`}
               placeholder="Author"
               value={form.author}
               onChange={(e) => setForm({ ...form, author: e.target.value })}
             />
           </div>
 
-          {/* Cover Image row */}
-          <div className="flex gap-3 items-center">
+          {/* Cover Image */}
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
             <input
               ref={coverInputRef}
               type="file"
@@ -657,83 +758,89 @@ export default function AdminBlogs() {
                 setCoverFile(e.target.files[0]);
                 setForm((f) => ({ ...f, imageUrl: "", publicId: "" }));
               }}
-              className="flex-1 bg-black border border-blue-900 rounded-xl px-4 py-2.5 text-gray-500 text-sm
+              className={`flex-1 bg-black border rounded-xl px-4 py-2.5 text-gray-500 text-sm
                 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium
-                file:bg-blue-950 file:text-blue-300 hover:file:bg-blue-900 transition-colors"
+                file:bg-blue-950 file:text-blue-300 hover:file:bg-blue-900 transition-colors
+                ${isEditing ? "border-yellow-700/60" : "border-blue-900"}`}
             />
-            <button
-              type="button"
-              onClick={handleCoverUpload}
-              disabled={coverUploading || !coverFile || !!form.imageUrl}
-              className="bg-blue-900 hover:bg-blue-800 disabled:opacity-40 disabled:cursor-not-allowed
-                px-4 py-2.5 rounded-xl text-sm font-medium transition whitespace-nowrap min-w-[120px] flex items-center justify-center gap-2"
-            >
-              {coverUploading ? (
-                <>
-                  <svg
-                    className="animate-spin w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCoverUpload}
+                disabled={coverUploading || !coverFile || !!form.imageUrl}
+                className="flex-1 sm:flex-none bg-blue-900 hover:bg-blue-800 disabled:opacity-40 disabled:cursor-not-allowed
+                  px-4 py-2.5 rounded-xl text-sm font-medium transition whitespace-nowrap min-w-[120px] flex items-center justify-center gap-2"
+              >
+                {coverUploading ? (
+                  <>
+                    <svg
+                      className="animate-spin w-4 h-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                      />
+                    </svg>
+                    Uploading…
+                  </>
+                ) : form.imageUrl ? (
+                  <span className="flex items-center gap-1.5 text-green-400">
+                    <svg
+                      width="14"
+                      height="14"
                       fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                    />
-                  </svg>
-                  Uploading…
-                </>
-              ) : form.imageUrl ? (
-                <span className="flex items-center gap-1.5 text-green-400">
-                  <svg
-                    width="14"
-                    height="14"
-                    fill="currentColor"
-                    viewBox="0 0 16 16"
+                      viewBox="0 0 16 16"
+                    >
+                      <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
+                    </svg>
+                    {isEditing ? "Cover ready" : "Uploaded"}
+                  </span>
+                ) : isEditing ? (
+                  "Change Cover"
+                ) : (
+                  "Upload Cover"
+                )}
+              </button>
+              {form.imageUrl && (
+                <div className="relative flex-shrink-0 group/img">
+                  <img
+                    src={form.imageUrl}
+                    alt="cover"
+                    className="w-16 h-12 object-cover rounded-xl border border-blue-900"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setForm((f) => ({ ...f, imageUrl: "", publicId: "" }));
+                      setCoverFile(null);
+                      if (coverInputRef.current)
+                        coverInputRef.current.value = "";
+                    }}
+                    className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-600 hover:bg-red-500 rounded-full text-white text-xs
+                      flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity leading-none"
                   >
-                    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
-                  </svg>
-                  Uploaded
-                </span>
-              ) : (
-                "Upload Cover"
+                    ×
+                  </button>
+                </div>
               )}
-            </button>
-            {form.imageUrl && (
-              <div className="relative flex-shrink-0 group/img">
-                <img
-                  src={form.imageUrl}
-                  alt="cover"
-                  className="w-16 h-12 object-cover rounded-xl border border-blue-900"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setForm((f) => ({ ...f, imageUrl: "", publicId: "" }));
-                    setCoverFile(null);
-                    if (coverInputRef.current) coverInputRef.current.value = "";
-                  }}
-                  className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-600 hover:bg-red-500 rounded-full text-white text-xs
-                    flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity leading-none"
-                >
-                  ×
-                </button>
-              </div>
-            )}
+            </div>
           </div>
 
-          {/* Editor / Preview */}
+          {/* Editor / Preview — key forces remount on mode switch */}
           {preview ? (
             <div
-              className="min-h-64 px-6 py-5 border border-blue-900 rounded-2xl text-gray-200 leading-relaxed bg-black"
+              className="min-h-64 px-4 sm:px-6 py-5 border border-blue-900 rounded-2xl text-gray-200 leading-relaxed bg-black"
               style={{ fontFamily: "'Georgia', serif", fontSize: "15px" }}
               dangerouslySetInnerHTML={{
                 __html:
@@ -743,6 +850,8 @@ export default function AdminBlogs() {
             />
           ) : (
             <RichEditor
+              key={editingId ?? "new"}
+              initialHTML={form.content}
               onMount={(api) => {
                 editorAPI.current = api;
               }}
@@ -752,7 +861,7 @@ export default function AdminBlogs() {
           )}
 
           {/* Footer */}
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex flex-col xs:flex-row sm:flex-row items-start sm:items-center justify-between gap-3 pt-1">
             <p className="text-xs">
               {form.imageUrl ? (
                 <span className="text-green-500 flex items-center gap-1">
@@ -777,49 +886,67 @@ export default function AdminBlogs() {
                     <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
                     <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z" />
                   </svg>
-                  Upload a cover image to publish
+                  Upload a cover image to {isEditing ? "save" : "publish"}
                 </span>
               )}
             </p>
-            <button
-              type="submit"
-              disabled={publishing}
-              className="flex items-center gap-2 bg-blue-700 hover:bg-blue-600 active:bg-blue-800
-                disabled:opacity-60 disabled:cursor-not-allowed
-                px-7 py-2.5 rounded-xl font-semibold transition-all shadow-lg shadow-blue-900/30"
-            >
-              {publishing ? (
-                <>
-                  <svg
-                    className="animate-spin w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                    />
-                  </svg>
-                  Publishing…
-                </>
-              ) : (
-                "Publish Blog"
+            <div className="flex gap-2 w-full xs:w-auto sm:w-auto">
+              {isEditing && (
+                <button
+                  type="button"
+                  onClick={cancelEdit}
+                  className="flex-1 xs:flex-none sm:flex-none flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-medium
+                    border border-gray-700 text-gray-400 hover:text-white hover:border-gray-500 transition-all"
+                >
+                  Cancel
+                </button>
               )}
-            </button>
+              <button
+                type="submit"
+                disabled={publishing}
+                className={`flex-1 xs:flex-none sm:flex-none flex items-center justify-center gap-2
+                  disabled:opacity-60 disabled:cursor-not-allowed px-7 py-2.5 rounded-xl font-semibold transition-all shadow-lg
+                  ${
+                    isEditing
+                      ? "bg-yellow-700 hover:bg-yellow-600 active:bg-yellow-800 shadow-yellow-900/30"
+                      : "bg-blue-700 hover:bg-blue-600 active:bg-blue-800 shadow-blue-900/30"
+                  }`}
+              >
+                {publishing ? (
+                  <>
+                    <svg
+                      className="animate-spin w-4 h-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                      />
+                    </svg>
+                    {isEditing ? "Saving…" : "Publishing…"}
+                  </>
+                ) : isEditing ? (
+                  "Save Changes"
+                ) : (
+                  "Publish Blog"
+                )}
+              </button>
+            </div>
           </div>
         </form>
 
-        {/* Blog list */}
-        <h3 className="text-lg font-semibold text-gray-400 mb-4">
+        {/* ─── Blog list ─── */}
+        <h3 className="text-base sm:text-lg font-semibold text-gray-400 mb-4">
           Published Blogs{" "}
           <span className="text-gray-600 font-normal">({blogs.length})</span>
         </h3>
@@ -827,21 +954,34 @@ export default function AdminBlogs() {
           {blogs.map((b) => (
             <div
               key={b._id}
-              className="flex gap-4 bg-gray-950 border border-blue-900/60 rounded-2xl p-4 hover:border-blue-800 transition-colors group"
+              className={`flex gap-3 sm:gap-4 border rounded-2xl p-3 sm:p-4 transition-colors group
+                ${
+                  editingId === b._id
+                    ? "bg-yellow-950/20 border-yellow-700/60"
+                    : "bg-gray-950 border-blue-900/60 hover:border-blue-800"
+                }`}
             >
               <img
                 src={b.imageUrl}
                 alt={b.title}
-                className="w-24 h-20 object-cover rounded-xl flex-shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
+                className="w-20 h-16 sm:w-24 sm:h-20 object-cover rounded-xl flex-shrink-0 opacity-90 group-hover:opacity-100 transition-opacity"
               />
+
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-blue-300 truncate">
+                <p
+                  className={`font-semibold truncate text-sm sm:text-base ${editingId === b._id ? "text-yellow-300" : "text-blue-300"}`}
+                >
                   {b.title}
+                  {editingId === b._id && (
+                    <span className="ml-2 text-xs text-yellow-600 font-normal">
+                      editing…
+                    </span>
+                  )}
                 </p>
-                <p className="text-gray-500 text-sm mt-1 line-clamp-2">
+                <p className="text-gray-500 text-xs sm:text-sm mt-1 line-clamp-2">
                   {b.content?.replace(/<[^>]+>/g, " ").trim()}
                 </p>
-                <div className="flex items-center gap-3 mt-1.5">
+                <div className="flex items-center gap-2 sm:gap-3 mt-1.5 flex-wrap">
                   <span className="text-gray-600 text-xs">{b.author}</span>
                   <span className="text-gray-700 text-xs">·</span>
                   <span className="text-gray-600 text-xs">
@@ -849,24 +989,63 @@ export default function AdminBlogs() {
                   </span>
                 </div>
               </div>
-              <button
-                onClick={() => setDeleteTarget(b)}
-                className="text-red-500/50 hover:text-red-400 self-start transition-all opacity-0 group-hover:opacity-100 p-1.5 hover:bg-red-950 rounded-lg"
-                title="Delete blog"
-              >
-                <svg
-                  width="15"
-                  height="15"
-                  fill="currentColor"
-                  viewBox="0 0 16 16"
+
+              {/* Action buttons — always visible on mobile, hover-reveal on desktop */}
+              <div className="flex flex-col items-center gap-1 self-start flex-shrink-0 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
+                {/* Edit / Cancel edit */}
+                <button
+                  onClick={() =>
+                    editingId === b._id ? cancelEdit() : startEdit(b)
+                  }
+                  title={editingId === b._id ? "Cancel edit" : "Edit blog"}
+                  className={`p-1.5 rounded-lg transition-all
+                    ${
+                      editingId === b._id
+                        ? "text-yellow-400 bg-yellow-950 hover:bg-yellow-900"
+                        : "text-blue-400/70 hover:text-blue-300 hover:bg-blue-950"
+                    }`}
                 >
-                  <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
-                  <path
-                    fillRule="evenodd"
-                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"
-                  />
-                </svg>
-              </button>
+                  {editingId === b._id ? (
+                    <svg
+                      width="15"
+                      height="15"
+                      fill="currentColor"
+                      viewBox="0 0 16 16"
+                    >
+                      <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854z" />
+                    </svg>
+                  ) : (
+                    <svg
+                      width="15"
+                      height="15"
+                      fill="currentColor"
+                      viewBox="0 0 16 16"
+                    >
+                      <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z" />
+                    </svg>
+                  )}
+                </button>
+
+                {/* Delete */}
+                <button
+                  onClick={() => setDeleteTarget(b)}
+                  title="Delete blog"
+                  className="p-1.5 text-red-500/70 hover:text-red-400 hover:bg-red-950 rounded-lg transition-all"
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+                    <path
+                      fillRule="evenodd"
+                      d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"
+                    />
+                  </svg>
+                </button>
+              </div>
             </div>
           ))}
           {blogs.length === 0 && (
