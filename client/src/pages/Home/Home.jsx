@@ -12,6 +12,7 @@ import Quotes from "./Quotes";
 import Meet from "./Meet";
 import Counseling from "./Counseling/counseling";
 import GalleryHome from "./GalleryHome";
+import TvProgramme from "./TvProgramme";
 
 const Home = () => {
   return (
@@ -21,6 +22,7 @@ const Home = () => {
       <Links />
       <Quotes />
       <AboutHome />
+      <TvProgramme />
       <Counseling />
       <HomeEvents />
       <GalleryHome />
