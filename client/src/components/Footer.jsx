@@ -510,7 +510,7 @@ export default function Footer() {
           </motion.div>
 
           {/* Nav link cols — 6/12 */}
-          <div className="lg:col-span-5 grid grid-cols-3 gap-6">
+          <div className="lg:col-span-5 grid grid-cols-3 gap-6 ">
             {NAV_LINKS.map((col, ci) => (
               <motion.div
                 key={col.heading}
@@ -531,14 +531,14 @@ export default function Footer() {
                 >
                   {col.heading}
                 </p>
-                <ul className="space-y-3">
+                <ul className="space-y-3 ">
                   {col.links.map((lnk) => (
                     <li key={lnk.label}>
                       <a
                         href={lnk.href}
                         target={lnk.external ? "_blank" : undefined}
                         rel={lnk.external ? "noreferrer" : undefined}
-                        className="footer-link"
+                        className="footer-link "
                       >
                         {lnk.label}
                       </a>

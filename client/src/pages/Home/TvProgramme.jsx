@@ -3,7 +3,7 @@ import { motion, useInView } from "framer-motion";
 import etvLogo from "../../assets/Etv.png";
 import bvLogo from "../../assets/bvision.png";
 import quranicGeniusImg from "../../assets/qgenius.jpeg";
-import quranerAloImg from "../../assets/quraneralo.png";
+import quranerAloImg from "../../assets/QuranerAlo.jpeg";
 
 const programmes = [
   {
@@ -30,7 +30,7 @@ const programmes = [
     glow: "rgba(167,139,250,0.18)",
     logo: bvLogo,
     image: quranerAloImg,
-    link: "https://quranicgenius.com/",
+    link: "https://quranicgenius.com/quraner-alo",
   },
 ];
 
