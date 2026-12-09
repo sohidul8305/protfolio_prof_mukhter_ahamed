@@ -742,10 +742,10 @@ export default function PersonalAssistant() {
         <div className="mb-20 lg:mb-32 pt-10">
           <div className="text-center mb-12">
             <p className="text-[#00d4ff] text-xs tracking-[0.25em] font-semibold mb-3 uppercase pa-bn">
-              পেশাগত দায়িত্ব
+              আমার পেশাগত দায়িত্ব
             </p>
             <h2 className="pa-heading text-3xl sm:text-4xl font-bold text-white">
-              Professional Responsibilities
+              My Professional Responsibilities
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
