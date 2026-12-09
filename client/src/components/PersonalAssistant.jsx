@@ -9,6 +9,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:3030/api";
+// সব বার্তা এই নাম্বারে যাবে
+const RECEIVER_NUMBER = "+8801703005000";
 import img from "../assets/muradshek.png";
 
 /* ─────────────────────────────────────────────
@@ -382,6 +384,7 @@ export default function PersonalAssistant() {
     phone: "",
     message: "",
   });
+  // idle | loading | success | whatsapp | error | invalid
   const [status, setStatus] = useState("idle");
   const starRef = useRef(null);
   const topLineRef = useRef(null);
@@ -402,21 +405,54 @@ export default function PersonalAssistant() {
     });
   }, []);
 
+  // বার্তার টেক্সট (SMS / WhatsApp এর জন্য)
+  const buildText = () =>
+    [
+      "নতুন বার্তা (ওয়েবসাইট)",
+      `নাম: ${form.name}`,
+      form.email ? `ইমেইল: ${form.email}` : null,
+      form.phone ? `ফোন: ${form.phone}` : null,
+      `বার্তা: ${form.message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+
+    // নাম + বার্তা লাগবে, আর ইমেইল বা ফোনের মধ্যে যেকোনো একটি লাগবে
+    if (!form.name || !form.message || (!form.email && !form.phone)) {
+      setStatus("invalid");
+      return;
+    }
+
     setStatus("loading");
     try {
       const res = await fetch(`${API}/personal-assistant`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          sendTo: RECEIVER_NUMBER,
+          text: buildText(),
+        }),
       });
       if (!res.ok) throw new Error();
       setStatus("success");
       setForm({ name: "", email: "", phone: "", message: "" });
     } catch {
-      setStatus("error");
+      // ব্যাকএন্ড কাজ না করলে WhatsApp খুলে ওই নাম্বারে বার্তা প্রি-ফিল হবে
+      const waLink = `https://wa.me/${RECEIVER_NUMBER.replace(
+        /\D/g,
+        "",
+      )}?text=${encodeURIComponent(buildText())}`;
+      const win = window.open(waLink, "_blank");
+      if (win) {
+        setStatus("whatsapp");
+        setForm({ name: "", email: "", phone: "", message: "" });
+      } else {
+        setStatus("error");
+      }
     }
   };
 
@@ -779,7 +815,7 @@ export default function PersonalAssistant() {
               মিডিয়া, সহযোগিতা বা যেকোনো প্রয়োজনে সরাসরি বার্তা পাঠান।
             </p>
           </div>
-          {status === "success" ? (
+          {status === "success" || status === "whatsapp" ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -797,7 +833,9 @@ export default function PersonalAssistant() {
                 </svg>
               </div>
               <span className="text-[#00d4ff] text-base font-semibold pa-bn">
-                আপনার বার্তা পাঠানো হয়েছে। জাযাকাল্লাহ খাইর।
+                {status === "whatsapp"
+                  ? "WhatsApp খোলা হয়েছে, সেখানে 'Send' চাপলেই বার্তা পৌঁছে যাবে।"
+                  : "আপনার বার্তা পাঠানো হয়েছে। জাযাকাল্লাহ খাইর।"}
               </span>
             </motion.div>
           ) : (
@@ -813,8 +851,7 @@ export default function PersonalAssistant() {
                 />
                 <input
                   type="email"
-                  required
-                  placeholder="ইমেইল *"
+                  placeholder="ইমেইল"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="pa-input pa-bn w-full px-5 py-3.5 rounded-xl text-sm bg-white/5 border border-white/10 text-white"
@@ -822,7 +859,7 @@ export default function PersonalAssistant() {
               </div>
               <input
                 type="tel"
-                placeholder="ফোন নম্বর (ঐচ্ছিক)"
+                placeholder="ফোন নম্বর"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className="pa-input pa-bn w-full px-5 py-3.5 rounded-xl text-sm bg-white/5 border border-white/10 text-white"
@@ -844,9 +881,11 @@ export default function PersonalAssistant() {
               >
                 {status === "loading" ? "পাঠানো হচ্ছে..." : "বার্তা পাঠান"}
               </motion.button>
-              {status === "error" && (
+              {(status === "error" || status === "invalid") && (
                 <p className="text-center text-sm text-red-400 pa-bn mt-2">
-                  সমস্যা হয়েছে, আবার চেষ্টা করুন।
+                  {status === "invalid"
+                    ? "ইমেইল অথবা ফোন নম্বর যেকোনো একটি দিন।"
+                    : "সমস্যা হয়েছে, আবার চেষ্টা করুন।"}
                 </p>
               )}
             </form>
