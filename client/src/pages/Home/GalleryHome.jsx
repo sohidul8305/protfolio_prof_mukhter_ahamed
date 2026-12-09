@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
@@ -137,7 +137,6 @@ function Lightbox({ item, onClose, onPrev, onNext }) {
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function GalleryHome() {
   const [items, setItems] = useState([]);
-  const [categories, setCategories] = useState([]);
   const [active, setActive] = useState("all");
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -146,31 +145,37 @@ export default function GalleryHome() {
   const inView = useInView(headingRef, { once: true, margin: "-60px" });
 
   useEffect(() => {
+    let cancelled = false;
     fetch(`${API}/gallery`)
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("no api"))))
       .then((d) => {
-        setItems(d);
-        const cats = [
-          "all",
-          ...new Set(d.map((i) => i.category).filter(Boolean)),
-        ];
-        setCategories(cats);
-        setLoading(false);
+        if (!cancelled && Array.isArray(d)) {
+          setItems(d);
+        }
       })
-      .catch(() => setLoading(false));
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  const categories = useMemo(
+    () => ["all", ...new Set(items.map((i) => i.category).filter(Boolean))],
+    [items],
+  );
 
   const filtered =
     active === "all" ? items : items.filter((i) => i.category === active);
 
-  // Lightbox navigation
   const openLightbox = (idx) => setLightboxIdx(idx);
   const closeLightbox = () => setLightboxIdx(null);
   const prevItem = () =>
     setLightboxIdx((i) => (i - 1 + filtered.length) % filtered.length);
   const nextItem = () => setLightboxIdx((i) => (i + 1) % filtered.length);
 
-  // Limit to 8 items on homepage for the bento grid
   const preview = filtered.slice(0, 8);
 
   return (
@@ -179,7 +184,6 @@ export default function GalleryHome() {
         id="gallery-home"
         className="relative bg-[#080a0f] py-20 px-4 md:px-12 overflow-hidden"
       >
-        {/* Ambient glow */}
         <div
           aria-hidden
           className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full opacity-20"
@@ -190,7 +194,6 @@ export default function GalleryHome() {
         />
 
         <div className="relative max-w-6xl mx-auto">
-          {/* ── Header ── */}
           <div ref={headingRef} className="mb-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -220,7 +223,6 @@ export default function GalleryHome() {
                   </span>
                 </h2>
               </div>
-              {/* Count badge */}
               {filtered.length > 0 && (
                 <motion.span
                   initial={{ opacity: 0, scale: 0.7 }}
@@ -244,7 +246,6 @@ export default function GalleryHome() {
             </motion.p>
           </div>
 
-          {/* ── Category Pills ── */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -274,9 +275,7 @@ export default function GalleryHome() {
             ))}
           </motion.div>
 
-          {/* ── Gallery Grid ── */}
           {loading ? (
-            // Skeleton
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div
@@ -300,7 +299,9 @@ export default function GalleryHome() {
                 <circle cx="8.5" cy="8.5" r="1.5" />
                 <path d="M21 15l-5-5L5 21" />
               </svg>
-              <p className="text-sm">No photos in this category yet.</p>
+              <p className="text-sm text-gray-400">
+                No photos in this category yet.
+              </p>
             </div>
           ) : (
             <motion.div
@@ -328,24 +329,20 @@ export default function GalleryHome() {
                       loading="lazy"
                     />
 
-                    {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                    {/* Category chip */}
                     {item.category && (
                       <span className="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase tracking-widest bg-black/50 text-blue-300 border border-blue-500/30 rounded-full px-2 py-0.5 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         {item.category}
                       </span>
                     )}
 
-                    {/* Title */}
                     <div className="absolute bottom-0 inset-x-0 p-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                       <p className="text-white text-sm font-semibold leading-snug line-clamp-2">
                         {item.title}
                       </p>
                     </div>
 
-                    {/* Expand icon */}
                     <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/20">
                       <svg
                         width="13"
@@ -364,7 +361,6 @@ export default function GalleryHome() {
             </motion.div>
           )}
 
-          {/* ── View All CTA ── */}
           {items.length > 8 && (
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -395,7 +391,6 @@ export default function GalleryHome() {
         </div>
       </section>
 
-      {/* ── Lightbox Portal ── */}
       <AnimatePresence>
         {lightboxIdx !== null && filtered[lightboxIdx] && (
           <Lightbox

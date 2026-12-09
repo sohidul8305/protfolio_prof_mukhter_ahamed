@@ -9,9 +9,9 @@ const navLinks = [
   { label: "About", to: "/about" },
   { label: "Videos", to: "/videos" },
   { label: "Gallery", to: "/gallery" },
-  { label: "Blogs", to: "/blogs" },
+
   { label: "Events", to: "/events" },
-  { label: "Books", to: "/books" },
+
   { label: "Contact", to: "/contact" },
 ];
 

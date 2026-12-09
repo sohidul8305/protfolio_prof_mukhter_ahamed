@@ -45,9 +45,10 @@ const router = createBrowserRouter([
       { path: "contact", element: <Contacts /> },
       { path: "meet/form", element: <Form /> },
       { path: "counselingform", element: <CounselingForm /> },
-      { path: "personalassistant", element: <PersonalAssistant /> },
     ],
   },
+
+  { path: "personalassistant", element: <PersonalAssistant /> },
 
   // Admin login — no layout
   { path: "admin", element: <AdminLogin /> },

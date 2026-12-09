@@ -1,23 +1,36 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export default function GallerySection() {
   const [items, setItems] = useState([]);
-  const [categories, setCategories] = useState([]);
   const [active, setActive] = useState("all");
   const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     fetch(`${API}/gallery`)
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("no api"))))
       .then((d) => {
-        setItems(d);
-        const cats = ["all", ...new Set(d.map((i) => i.category))];
-        setCategories(cats);
+        if (!cancelled && Array.isArray(d)) {
+          setItems(d);
+        }
+      })
+      .catch((err) => {
+        console.error("API Error:", err);
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  // ✅ categories items থেকে অটো ডিরাইভ হবে
+  const categories = useMemo(() => {
+    return ["all", ...new Set(items.map((i) => i.category).filter(Boolean))];
+  }, [items]);
 
   const filtered =
     active === "all" ? items : items.filter((i) => i.category === active);
@@ -33,7 +46,7 @@ export default function GallerySection() {
           Gallery <span className="text-blue-500">Collection</span>
         </motion.h2>
         <p className="text-gray-500 mb-8">
-          Moments from our events and programs
+          Moments from our events and program
         </p>
 
         <div className="flex flex-wrap gap-3 mb-8">

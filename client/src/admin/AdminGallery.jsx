@@ -2,10 +2,42 @@ import { useState, useEffect } from "react";
 import { useAdmin } from "../hooks/useAdmin";
 import { useNavigate } from "react-router";
 
+// ── Auto-import local gallery images ─────────────────────────────────────────
+const imageModules = import.meta.glob("/src/assets/*.jpeg", {
+  eager: true,
+  import: "default",
+});
+
+const categoryFor = (num) => {
+  if (num <= 10) return "Events";
+  if (num <= 20) return "Workshops";
+  if (num <= 30) return "Seminars";
+  return "Moments";
+};
+
+const localImages = Object.entries(imageModules)
+  .filter(([path]) => /geniusgelary/i.test(path))
+  .map(([path, src]) => {
+    const m = path.match(/\((\d+)\)/);
+    return { src, num: m ? parseInt(m[1], 10) : 0 };
+  })
+  .sort((a, b) => a.num - b.num)
+  .map(({ src, num }, idx) => {
+    const n = num || idx + 1;
+    return {
+      _id: `local-${n}`,
+      imageUrl: src,
+      title: `Gallery ${n}`,
+      category: categoryFor(n),
+    };
+  });
+
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export default function AdminGallery() {
-  const [items, setItems] = useState([]);
+  // ✅ লোকাল ইমেজ দিয়ে শুরু করছি
+  const [items, setItems] = useState(localImages);
+
   const [form, setForm] = useState({
     title: "",
     category: "",
@@ -18,21 +50,32 @@ export default function AdminGallery() {
   const { isAdmin } = useAdmin();
   const navigate = useNavigate();
 
-  // ✅ Fix: redirect should be inside useEffect
   useEffect(() => {
     if (!isAdmin()) {
       navigate("/admin");
     }
-  }, []);
+  }, [isAdmin, navigate]);
 
   useEffect(() => {
     fetchItems();
   }, []);
 
   const fetchItems = async () => {
-    const res = await fetch(`${API}/gallery`);
-    const data = await res.json();
-    setItems(data);
+    try {
+      const res = await fetch(`${API}/gallery`);
+      if (!res.ok) throw new Error("API failed");
+      const data = await res.json();
+
+      // API তে ডেটা থাকলে সেটা দেখাবে, না থাকলে লোকাল ইমেজ দেখাবে
+      if (Array.isArray(data) && data.length > 0) {
+        setItems(data);
+      } else {
+        setItems(localImages);
+      }
+    } catch (error) {
+      // API ডাউন থাকলে লোকাল ইমেজই থাকবে
+      setItems(localImages);
+    }
   };
 
   const handleUpload = async () => {
@@ -42,20 +85,22 @@ export default function AdminGallery() {
     const fd = new FormData();
     fd.append("image", file);
 
-    const res = await fetch(`${API}/upload`, {
-      method: "POST",
-      body: fd,
-    });
-
-    const data = await res.json();
-
-    setForm({
-      ...form,
-      imageUrl: data.imageUrl,
-      publicId: data.publicId,
-    });
-
-    setUploading(false);
+    try {
+      const res = await fetch(`${API}/upload`, {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json();
+      setForm({
+        ...form,
+        imageUrl: data.imageUrl,
+        publicId: data.publicId,
+      });
+    } catch (error) {
+      alert("Image upload failed! Check your backend server.");
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleAdd = async (e) => {
@@ -65,30 +110,44 @@ export default function AdminGallery() {
       return alert("Please upload image first");
     }
 
-    await fetch(`${API}/gallery`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(form),
-    });
+    try {
+      await fetch(`${API}/gallery`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
 
-    setForm({
-      title: "",
-      category: "",
-      imageUrl: "",
-      publicId: "",
-    });
-
-    setFile(null);
-    fetchItems();
+      setForm({
+        title: "",
+        category: "",
+        imageUrl: "",
+        publicId: "",
+      });
+      setFile(null);
+      fetchItems();
+    } catch (error) {
+      alert("Failed to add image. Backend might be offline.");
+    }
   };
 
   const handleDelete = async (id) => {
-    await fetch(`${API}/gallery/${id}`, {
-      method: "DELETE",
-    });
-    fetchItems();
+    // ✅ লোকাল ছবি হলে শুধু স্টেট থেকে মুছে ফেলবে (আসল ফাইল থাকবে)
+    if (id.toString().startsWith("local-")) {
+      setItems(items.filter((item) => item._id !== id));
+      return;
+    }
+
+    // ✅ ডাটাবেসের ছবি হলে API কল করবে
+    try {
+      await fetch(`${API}/gallery/${id}`, {
+        method: "DELETE",
+      });
+      fetchItems();
+    } catch (error) {
+      alert("Failed to delete image.");
+    }
   };
 
   return (
