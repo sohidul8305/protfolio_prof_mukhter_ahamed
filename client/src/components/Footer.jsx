@@ -20,6 +20,7 @@ const NAV_LINKS = [
       { label: "কাউন্সেলিং", href: "/counselingform" },
       { label: "সাক্ষাৎ আবেদন", href: "/meet/form" },
       { label: "যোগাযোগ", href: "/contact" },
+      { label: "পার্সোনাল সহযোগী ", href: "/personalassistant" },
     ],
   },
   {
@@ -569,6 +570,107 @@ export default function Footer() {
             >
               যোগাযোগ
             </p>
+            <div className="space-y-4">
+              {[
+                {
+                  icon: (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      className="w-4 h-4"
+                    >
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  ),
+                  text: "mokhterahmad.info@gmail.com",
+                  href: "mailto:mokhterahmad.info@gmail.com",
+                },
+                {
+                  icon: (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      className="w-4 h-4"
+                    >
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.33 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z" />
+                    </svg>
+                  ),
+                  text: "+8801841-515454",
+                  href: "tel:+8801841-515454",
+                },
+                {
+                  icon: (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      className="w-4 h-4"
+                    >
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  ),
+                  text: "আফতাবনগর, ঢাকা-১২১২",
+                  href: "https://maps.google.com",
+                },
+              ].map((item, i) => (
+                <a
+                  key={i}
+                  href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="flex items-start gap-3 group"
+                  style={{ textDecoration: "none" }}
+                >
+                  <span
+                    style={{
+                      color: "rgba(0,212,255,0.5)",
+                      marginTop: 1,
+                      transition: "color 0.2s",
+                    }}
+                    onMouseEnter={(e) =>
+                      (e.currentTarget.style.color = "#00d4ff")
+                    }
+                    onMouseLeave={(e) =>
+                      (e.currentTarget.style.color = "rgba(0,212,255,0.5)")
+                    }
+                  >
+                    {item.icon}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "'Anek Bangla', sans-serif",
+                      fontSize: 13,
+                      color: "rgba(180,240,255,0.38)",
+                      lineHeight: 1.6,
+                      transition: "color 0.2s",
+                    }}
+                    onMouseEnter={(e) =>
+                      (e.currentTarget.style.color = "rgba(180,240,255,0.7)")
+                    }
+                    onMouseLeave={(e) =>
+                      (e.currentTarget.style.color = "rgba(180,240,255,0.38)")
+                    }
+                  >
+                    {item.text}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="lg:col-span-3"
+          >
             <div className="space-y-4">
               {[
                 {

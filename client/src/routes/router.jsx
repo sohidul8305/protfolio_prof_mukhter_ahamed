@@ -27,6 +27,7 @@ import AdminCounseling from "../admin/AdminCounseling";
 import AdminNewsletter from "../admin/AdminNewsLetter";
 import AdminContact from "../admin/AdminContact";
 import NotFound from "../components/NotFound";
+import PersonalAssistant from "../components/PersonalAssistant";
 
 const router = createBrowserRouter([
   {
@@ -44,6 +45,7 @@ const router = createBrowserRouter([
       { path: "contact", element: <Contacts /> },
       { path: "meet/form", element: <Form /> },
       { path: "counselingform", element: <CounselingForm /> },
+      { path: "personalassistant", element: <PersonalAssistant /> },
     ],
   },
 
