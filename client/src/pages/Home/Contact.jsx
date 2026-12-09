@@ -3,33 +3,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+// সব বার্তা এই নাম্বারে যাবে
+const RECEIVER_NUMBER = "+8801703005000";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 const CONTACT_CARDS = [
   {
-    label: "ইমেইল",
-    value: "mokhterahmad.info@gmail.com",
-    sub: "সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর",
-    href: "mailto:mokhterahmad.info@gmail.com",
-    color: "#00d4ff",
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        className="w-6 h-6"
-      >
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg>
-    ),
-  },
-  {
     label: "ফোন",
-    value: "+880 1841-515454",
+    value: "+880 1703-005000",
     sub: "শনি–বৃহস্পতি, সকাল ৯টা–বিকাল ৫টা",
-    href: "tel:+8801841515454",
+    href: "tel:+8801703005000",
     color: "#00d464",
     icon: (
       <svg
@@ -271,12 +254,13 @@ function FaqItem({ item, i }) {
 export default function Contact() {
   const [form, setForm] = useState({
     name: "",
-    email: "",
+    phone: "",
     subject: "",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [viaWhatsApp, setViaWhatsApp] = useState(false);
   const [error, setError] = useState("");
   const orbitRef = useRef(null);
   const orbitRef2 = useRef(null);
@@ -306,10 +290,23 @@ export default function Contact() {
     );
   }, []);
 
+  // বার্তার টেক্সট (SMS / WhatsApp এর জন্য)
+  const buildText = () =>
+    [
+      "নতুন বার্তা (ওয়েবসাইট)",
+      `নাম: ${form.name}`,
+      `ফোন: ${form.phone}`,
+      form.subject ? `বিষয়: ${form.subject}` : null,
+      `বার্তা: ${form.message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
-      setError("নাম, ইমেইল ও বার্তা আবশ্যিক।");
+    // নাম + ফোন নম্বর + বার্তা আবশ্যিক
+    if (!form.name || !form.phone || !form.message) {
+      setError("নাম, ফোন নম্বর ও বার্তা আবশ্যিক।");
       return;
     }
     setError("");
@@ -318,13 +315,30 @@ export default function Contact() {
       const res = await fetch(`${API}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          sendTo: RECEIVER_NUMBER,
+          text: buildText(),
+        }),
       });
       if (!res.ok) throw new Error();
+      setViaWhatsApp(false);
       setSubmitted(true);
-      setForm({ name: "", email: "", subject: "", message: "" });
+      setForm({ name: "", phone: "", subject: "", message: "" });
     } catch {
-      setError("বার্তা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+      // ব্যাকএন্ড কাজ না করলে WhatsApp খুলে ওই নাম্বারে বার্তা প্রি-ফিল হবে
+      const waLink = `https://wa.me/${RECEIVER_NUMBER.replace(
+        /\D/g,
+        "",
+      )}?text=${encodeURIComponent(buildText())}`;
+      const win = window.open(waLink, "_blank");
+      if (win) {
+        setViaWhatsApp(true);
+        setSubmitted(true);
+        setForm({ name: "", phone: "", subject: "", message: "" });
+      } else {
+        setError("বার্তা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+      }
     } finally {
       setSubmitting(false);
     }
@@ -522,7 +536,7 @@ export default function Contact() {
       {/* ── Contact cards ───────────────────────────────────────────────── */}
       {/* FIX: Removed negative margin entirely; use positive mt for clean spacing */}
       <div className="max-w-6xl mx-auto px-4 mt-8 mb-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {CONTACT_CARDS.map((card, i) => (
             <motion.div
               key={card.label}
@@ -530,6 +544,9 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: i * 0.1 }}
+              className={
+                i === CONTACT_CARDS.length - 1 ? "col-span-2 lg:col-span-1" : ""
+              }
             >
               {card.href ? (
                 <a
@@ -759,7 +776,9 @@ export default function Contact() {
                         marginBottom: 8,
                       }}
                     >
-                      বার্তা পাঠানো হয়েছে!
+                      {viaWhatsApp
+                        ? "WhatsApp খোলা হয়েছে!"
+                        : "বার্তা পাঠানো হয়েছে!"}
                     </h3>
                     <p
                       style={{
@@ -768,7 +787,9 @@ export default function Contact() {
                         color: "rgba(180,240,255,0.5)",
                       }}
                     >
-                      আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব ইন-শা-আল্লাহ।
+                      {viaWhatsApp
+                        ? "সেখানে 'Send' চাপলেই বার্তা পৌঁছে যাবে।"
+                        : "আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব ইন-শা-আল্লাহ।"}
                     </p>
                     <button
                       onClick={() => setSubmitted(false)}
@@ -793,7 +814,7 @@ export default function Contact() {
                     onSubmit={handleSubmit}
                     className="space-y-5"
                   >
-                    {/* FIX: On mobile stack name/email vertically; side-by-side on sm+ */}
+                    {/* FIX: On mobile stack name/phone vertically; side-by-side on sm+ */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                       <Field label="আপনার নাম" required>
                         <input
@@ -805,14 +826,14 @@ export default function Contact() {
                           required
                         />
                       </Field>
-                      <Field label="ইমেইল" required>
+                      <Field label="ফোন নম্বর" required>
                         <input
                           className="c-input"
                           style={inputStyle}
-                          type="email"
-                          placeholder="you@example.com"
-                          value={form.email}
-                          onChange={(e) => set("email", e.target.value)}
+                          type="tel"
+                          placeholder="+880 1XXX-XXXXXX"
+                          value={form.phone}
+                          onChange={(e) => set("phone", e.target.value)}
                           required
                         />
                       </Field>

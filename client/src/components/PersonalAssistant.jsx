@@ -178,6 +178,10 @@ const localImages = Object.entries(imageModules)
     };
   });
 
+// প্রথমে কয়টি ছবি দেখাবে এবং প্রতিবার "আরও দেখুন" চাপলে কয়টি বাড়বে
+const INITIAL_VISIBLE = 8;
+const LOAD_STEP = 8;
+
 /* ─────────────────────────────────────────────
    Gallery Component (একই ফাইলের ভেতরে)
    ───────────────────────────────────────────── */
@@ -185,6 +189,7 @@ function GallerySection() {
   const [items, setItems] = useState(localImages);
   const [active, setActive] = useState("all");
   const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
   const categories = useMemo(() => {
     return ["all", ...new Set(items.map((i) => i.category).filter(Boolean))];
@@ -195,6 +200,22 @@ function GallerySection() {
       ? items
       : items.filter((i) => i.category === active);
   }, [active, items]);
+
+  // শুধু visibleCount পর্যন্ত ছবি গ্রিডে দেখাবে
+  const visibleItems = useMemo(
+    () => filtered.slice(0, visibleCount),
+    [filtered, visibleCount],
+  );
+  const hasMore = visibleCount < filtered.length;
+  const canCollapse =
+    !hasMore &&
+    filtered.length > INITIAL_VISIBLE &&
+    visibleCount > INITIAL_VISIBLE;
+
+  const handleCategory = (cat) => {
+    setActive(cat);
+    setVisibleCount(INITIAL_VISIBLE);
+  };
 
   const closeLightbox = useCallback(() => setLightboxIdx(null), []);
   const nextItem = useCallback(
@@ -234,7 +255,7 @@ function GallerySection() {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActive(cat)}
+              onClick={() => handleCategory(cat)}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
                 active === cat
                   ? "bg-[#00d4ff] text-[#020609] shadow-[0_0_15px_rgba(0,212,255,0.4)]"
@@ -252,7 +273,7 @@ function GallerySection() {
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((item, idx) => (
+            {visibleItems.map((item, idx) => (
               <motion.div
                 key={item._id}
                 layout
@@ -282,6 +303,34 @@ function GallerySection() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* আরও দেখুন / কম দেখুন */}
+        {(hasMore || canCollapse) && (
+          <div className="flex flex-col items-center gap-3 mt-10">
+            <p className="text-gray-500 text-xs pa-bn">
+              {visibleItems.length} / {filtered.length} টি ছবি দেখানো হচ্ছে
+            </p>
+            {hasMore ? (
+              <button
+                onClick={() =>
+                  setVisibleCount((c) =>
+                    Math.min(c + LOAD_STEP, filtered.length),
+                  )
+                }
+                className="pa-btn px-8 py-3 rounded-full text-sm font-bold bg-[#00d4ff] text-[#020609] shadow-[0_4px_20px_rgba(0,212,255,0.25)] pa-bn"
+              >
+                আরও দেখুন
+              </button>
+            ) : (
+              <button
+                onClick={() => setVisibleCount(INITIAL_VISIBLE)}
+                className="px-8 py-3 rounded-full text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white border border-white/10 transition-all duration-300 pa-bn"
+              >
+                কম দেখুন
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* লাইটবক্স */}
@@ -689,9 +738,6 @@ export default function PersonalAssistant() {
           </div>
         </motion.div>
 
-        {/* ✅ GALLERY SECTION (এখানে ৪২টি ছবি আসবে) */}
-        <GallerySection />
-
         {/* RESPONSIBILITIES */}
         <div className="mb-20 lg:mb-32 pt-10">
           <div className="text-center mb-12">
@@ -729,6 +775,9 @@ export default function PersonalAssistant() {
             ))}
           </div>
         </div>
+
+        {/* ✅ GALLERY SECTION (এখানে ৪২টি ছবি আসবে) */}
+        <GallerySection />
 
         {/* SKILLS */}
         <motion.div
